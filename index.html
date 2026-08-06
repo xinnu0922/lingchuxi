@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#9b7fe0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="凌楚汐">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="凌楚汐工作台 · 高三数学 · 教学备课 · 教师编制 · 个人提升">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>凌楚汐工作台</title>
+<style>
+  :root{
+    --bg:#f8f5ff; --bg2:#f0eaff; --bg3:#ebe3ff;
+    --card:#ffffff; --card-tint:#faf8ff; --card-tint2:#f5f0ff;
+    --primary:#9b7fe0; --primary-d:#8060d0; --primary-l:#c4b0f0; --primary-xl:#ede5ff; --primary-xxl:#f5f0ff;
+    --accent:#b89cf5; --accent2:#d4b8ff;
+    --pink:#f0b8e8; --pink-l:#fce8f6;
+    --text:#4a3f6b; --text-soft:#6b5f8e; --muted:#9b91b8; --muted2:#b8aec8;
+    --border:#ece4ff; --border-l:#f3edff;
+    --success:#8dd6a0; --done:#c4b0f0;
+    --cheese:#f5c842; --cheese-d:#e6a820;
+    --shadow:0 6px 24px rgba(155,127,224,.10);
+    --shadow-sm:0 3px 12px rgba(155,127,224,.07);
+    --shadow-cute:0 8px 30px rgba(155,127,224,.12);
+    --radius:20px;
+    --radius-sm:14px;
+    --side-w:240px;
+    --side-w-m:72px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  /* Safe area for notch phones (PWA standalone) */
+  .sidebar{padding-top:max(22px,env(safe-area-inset-top));}
+  .main{padding-top:max(26px,calc(env(safe-area-inset-top) + 16px));}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 50%,var(--bg3) 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    display:flex;
+    overflow-x:hidden;
+  }
+  /* Subtle cute background dots */
+  body::before{
+    content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.4;
+    background-image:radial-gradient(circle,var(--primary-l) 1px,transparent 1px);
+    background-size:28px 28px;
+  }
+
+  /* ===== Sidebar ===== */
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;
+    width:var(--side-w);
+    background:linear-gradient(180deg,#ffffff 0%,#f5f0ff 60%,#efe8ff 100%);
+    border-right:1px solid var(--border);
+    display:flex;flex-direction:column;
+    z-index:100;
+    box-shadow:3px 0 24px rgba(155,127,224,.08);
+  }
+  .logo{
+    display:flex;align-items:center;gap:12px;
+    padding:24px 18px 20px;
+    border-bottom:1px solid var(--border-l);
+  }
+  .logo-badge{
+    flex-shrink:0;
+    width:50px;height:50px;border-radius:16px;
+    background:linear-gradient(135deg,#fff5d0 0%,#ffe9a8 100%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(245,200,66,.30);
+    border:2px solid #ffe0a0;
+  }
+  .logo-badge svg{width:34px;height:34px;}
+  .logo-text{font-size:18px;font-weight:800;color:var(--text);line-height:1.3;}
+  .logo-text small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px;}
+
+  .nav{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:8px;}
+  .nav-item{
+    display:flex;align-items:center;gap:13px;
+    padding:14px 16px;border-radius:16px;
+    cursor:pointer;color:var(--muted);font-size:15px;font-weight:600;
+    transition:all .25s cubic-bezier(.4,0,.2,1);
+    border:2px solid transparent;
+    text-decoration:none;
+    position:relative;
+  }
+  .nav-item:hover{background:var(--primary-xxl);color:var(--primary-d);transform:translateX(3px);}
+  .nav-item.active{
+    background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);
+    color:#fff;
+    box-shadow:0 6px 18px rgba(155,127,224,.30);
+    transform:translateX(3px);
+  }
+  .nav-icon{flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;}
+  .nav-icon svg{width:25px;height:25px;}
+
+  .side-foot{padding:16px 18px;border-top:1px solid var(--border-l);font-size:11px;color:var(--muted2);text-align:center;font-weight:600;}
+
+  /* ===== Bottom Tab Nav (mobile only) ===== */
+  .bottom-nav{display:none;}
+
+  /* ===== Main ===== */
+  .main{
+    flex:1;
+    margin-left:var(--side-w);
+    padding:28px 32px 50px;
+    min-width:0;
+  }
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:24px;flex-wrap:wrap;gap:12px;
+  }
+  .topbar h1{font-size:26px;font-weight:800;letter-spacing:.5px;}
+  .topbar h1 .dot{color:var(--accent);}
+  .date-pill{
+    background:var(--card);border:1.5px solid var(--border);
+    padding:9px 18px;border-radius:30px;font-size:13px;font-weight:600;color:var(--muted);
+    box-shadow:var(--shadow-sm);
+  }
+
+  .section{display:none;animation:fade .35s ease;}
+  .section.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+  .grid{display:grid;gap:20px;}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:900px){.grid-2{grid-template-columns:1fr;}}
+
+  .card{
+    background:var(--card);border:1.5px solid var(--border);
+    border-radius:var(--radius);padding:22px 24px;
+    box-shadow:var(--shadow);
+    transition:box-shadow .25s;
+  }
+  .card:hover{box-shadow:var(--shadow-cute);}
+  .card-head{display:flex;align-items:center;gap:11px;margin-bottom:18px;}
+  .card-head .ch-icon{
+    width:40px;height:40px;border-radius:13px;
+    background:linear-gradient(135deg,var(--primary-xl) 0%,var(--primary-xxl) 100%);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--primary);
+  }
+  .card-head .ch-icon svg{width:22px;height:22px;}
+  .card-head h2{font-size:17px;font-weight:700;}
+  .card-head .sub{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px;}
+
+  /* ===== Tasks ===== */
+  .task-input-row{display:flex;gap:10px;margin-bottom:16px;}
+  .task-input{
+    flex:1;padding:12px 16px;border:2px solid var(--border);border-radius:14px;
+    font-size:14px;color:var(--text);background:var(--card-tint);
+    transition:border-color .2s;outline:none;font-family:inherit;
+  }
+  .task-input:focus{border-color:var(--primary-l);background:#fff;}
+  .btn{
+    border:none;cursor:pointer;border-radius:14px;font-weight:700;font-size:14px;
+    padding:12px 20px;transition:all .2s;font-family:inherit;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 4px 12px rgba(155,127,224,.28);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(155,127,224,.36);}
+  .btn-ghost{background:var(--primary-xl);color:var(--primary-d);}
+  .btn-ghost:hover{background:var(--primary-l);}
+  .backup-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .backup-row .btn{flex:1;min-width:130px;}
+
+  .task-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .task-item{
+    display:flex;align-items:center;gap:13px;
+    padding:14px 17px;border-radius:14px;
+    background:var(--card-tint);border:1.5px solid var(--border-l);
+    transition:all .25s ease;
+  }
+  .task-item:hover{border-color:var(--primary-l);background:var(--card-tint2);}
+  .task-check{
+    flex-shrink:0;width:26px;height:26px;border-radius:9px;
+    border:2px solid var(--primary-l);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s;background:#fff;
+  }
+  .task-check svg{width:16px;height:16px;color:#fff;opacity:0;transform:scale(.5);transition:all .2s;}
+  .task-item.done .task-check{background:linear-gradient(135deg,var(--primary),var(--accent));border-color:var(--primary);}
+  .task-item.done .task-check svg{opacity:1;transform:scale(1);}
+  .task-text{flex:1;font-size:15px;line-height:1.5;transition:all .3s;word-break:break-word;}
+  .task-item.done .task-text{color:var(--muted2);text-decoration:line-through;opacity:.5;}
+  .task-del{flex-shrink:0;background:none;border:none;cursor:pointer;color:var(--muted2);padding:4px;opacity:0;transition:opacity .2s;}
+  .task-item:hover .task-del{opacity:.6;}
+  .task-del:hover{opacity:1;color:#e5739b;}
+  .task-del svg{width:17px;height:17px;}
+  .empty-hint{text-align:center;color:var(--muted2);font-size:13px;padding:20px;border:2px dashed var(--border);border-radius:14px;}
+
+  /* ===== Memo ===== */
+  .memo-area{
+    width:100%;min-height:130px;resize:vertical;
+    padding:16px 18px;border:2px solid var(--border);border-radius:16px;
+    font-size:14px;line-height:1.7;color:var(--text);background:var(--card-tint);
+    font-family:inherit;outline:none;transition:all .2s;
+    background-image:linear-gradient(transparent 27px,var(--border-l) 28px);
+    background-size:100% 28px;
+  }
+  .memo-area:focus{border-color:var(--primary-l);background:#fff;}
+  .memo-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--muted);}
+
+  /* ===== Check-in cards ===== */
+  .ci-sub{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:15px;}
+  .ci-chip{
+    display:flex;align-items:center;gap:11px;
+    flex:1;min-width:180px;
+    padding:15px 17px;border-radius:16px;border:1.5px solid var(--border-l);
+    background:var(--card-tint);cursor:pointer;transition:all .25s;
+  }
+  .ci-chip:hover{border-color:var(--primary-l);transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+  .ci-chip .ci-box{
+    flex-shrink:0;width:28px;height:28px;border-radius:9px;border:2px solid var(--primary-l);
+    display:flex;align-items:center;justify-content:center;transition:all .2s;background:#fff;
+  }
+  .ci-chip .ci-box svg{width:16px;height:16px;color:#fff;opacity:0;transform:scale(.4);transition:all .2s;}
+  .ci-chip.done{background:linear-gradient(135deg,var(--primary-xxl),var(--primary-xl));border-color:var(--primary-l);}
+  .ci-chip.done .ci-box{background:linear-gradient(135deg,var(--primary),var(--accent));border-color:var(--primary);}
+  .ci-chip.done .ci-box svg{opacity:1;transform:scale(1);}
+  .ci-chip .ci-info{flex:1;}
+  .ci-chip .ci-title{font-size:14px;font-weight:700;}
+  .ci-chip .ci-meta{font-size:12px;color:var(--muted);margin-top:2px;}
+  .ci-chip.done .ci-title{color:var(--muted);}
+
+  .streak-row{display:flex;align-items:center;justify-content:space-between;background:var(--card-tint);border:1.5px solid var(--border-l);border-radius:16px;padding:15px 20px;}
+  .streak-num{font-size:32px;font-weight:800;color:var(--primary);line-height:1;}
+  .streak-label{font-size:13px;color:var(--muted);margin-top:4px;}
+  .streak-fire{font-size:32px;}
+
+  .week-dots{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0;}
+  .wday{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .wday .wd-label{font-size:11px;color:var(--muted);}
+  .wday .wd-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--muted);transition:all .25s;}
+  .wday .wd-dot.done{background:linear-gradient(135deg,var(--primary),var(--accent));border-color:var(--primary);color:#fff;}
+  .wday .wd-dot.today{border-color:var(--accent);box-shadow:0 0 0 4px var(--primary-xl);}
+  .wday .wd-dot.done.today{box-shadow:0 0 0 4px var(--primary-xl);}
+
+  .victory-banner{
+    display:none;margin-top:15px;padding:15px 20px;border-radius:16px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;
+    text-align:center;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(155,127,224,.30);
+  }
+  .victory-banner.show{display:block;animation:pop .4s ease;}
+  @keyframes pop{0%{transform:scale(.85);opacity:0;}100%{transform:scale(1);opacity:1;}}
+
+  /* ===== Teaching prep ===== */
+  .topic-banner{
+    background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);
+    color:#fff;border-radius:18px;padding:20px 24px;margin-bottom:20px;
+    box-shadow:0 6px 20px rgba(155,127,224,.25);
+  }
+  .topic-banner .tb-tag{font-size:12px;opacity:.85;font-weight:600;margin-bottom:5px;}
+  .topic-banner .tb-name{font-size:21px;font-weight:800;}
+  .topic-banner .tb-prog{font-size:12px;opacity:.85;margin-top:7px;}
+
+  .qz-card{
+    background:var(--card-tint);border:1.5px solid var(--border-l);border-radius:16px;
+    padding:17px 19px;margin-bottom:13px;transition:all .2s;
+  }
+  .qz-card:hover{border-color:var(--primary-l);background:var(--card-tint2);}
+  .qz-card .qz-head{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+  .qz-card .qz-num{
+    flex-shrink:0;width:32px;height:32px;border-radius:10px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;
+    font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .qz-card .qz-title{font-size:15px;font-weight:700;flex:1;}
+  .qz-card .qz-tag{font-size:11px;background:var(--primary-xl);color:var(--primary-d);padding:3px 10px;border-radius:20px;font-weight:600;}
+  .qz-card .qz-body{font-size:13.5px;color:var(--muted);line-height:1.65;padding-left:42px;}
+  .qz-card .qz-body b{color:var(--text);}
+  .qz-ans-toggle{
+    margin-left:42px;margin-top:8px;display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:700;color:var(--primary-d);cursor:pointer;
+    background:var(--primary-xl);padding:4px 13px;border-radius:20px;transition:all .2s;
+    user-select:none;
+  }
+  .qz-ans-toggle:hover{background:var(--primary-l);color:#fff;}
+  .qz-ans-toggle .arrow{transition:transform .2s;display:inline-block;font-size:10px;}
+  .qz-ans-toggle.open .arrow{transform:rotate(180deg);}
+  .qz-ans{
+    margin-left:42px;margin-top:8px;padding:12px 15px;
+    background:linear-gradient(135deg,var(--primary-xxl),var(--card-tint2));
+    border-left:3px solid var(--primary-l);border-radius:0 12px 12px 0;
+    font-size:13px;line-height:1.7;color:var(--text);display:none;
+  }
+  .qz-ans.show{display:block;animation:fadeSlide .25s ease;}
+  .qz-ans b{color:var(--primary-d);}
+  @keyframes fadeSlide{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+
+  .essay-card{
+    background:var(--card-tint);border:1.5px solid var(--border-l);border-radius:16px;
+    padding:17px 19px;margin-bottom:13px;transition:all .2s;
+  }
+  .essay-card:hover{border-color:var(--primary-l);background:var(--card-tint2);}
+  .essay-head{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+  .essay-num{
+    flex-shrink:0;width:32px;height:32px;border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--primary));color:#fff;
+    font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .essay-tag{font-size:11px;background:var(--primary-xl);color:var(--primary-d);padding:3px 10px;border-radius:20px;font-weight:600;}
+  .essay-q{font-size:14.5px;font-weight:700;color:var(--text);line-height:1.6;margin-bottom:8px;}
+  .essay-ans-toggle{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:700;color:var(--primary-d);cursor:pointer;
+    background:var(--primary-xl);padding:4px 13px;border-radius:20px;transition:all .2s;
+    user-select:none;
+  }
+  .essay-ans-toggle:hover{background:var(--primary-l);color:#fff;}
+  .essay-ans-toggle .arrow{transition:transform .2s;display:inline-block;font-size:10px;}
+  .essay-ans-toggle.open .arrow{transform:rotate(180deg);}
+  .essay-ans{
+    margin-top:8px;padding:12px 15px;
+    background:linear-gradient(135deg,var(--primary-xxl),var(--card-tint2));
+    border-left:3px solid var(--primary-l);border-radius:0 12px 12px 0;
+    font-size:13px;line-height:1.7;color:var(--text);display:none;
+  }
+  .essay-ans.show{display:block;animation:fadeSlide .25s ease;}
+  .essay-mn{
+    margin-top:8px;padding:8px 14px;
+    background:linear-gradient(135deg,#fff4e6,#ffe8cc);
+    border:1px dashed #f5a623;border-radius:10px;
+    font-size:13px;line-height:1.65;color:#b8860b;font-weight:600;
+  }
+  .essay-mn b{color:#d2691e;}
+
+  .skill-item{
+    display:flex;gap:13px;padding:16px 18px;border-radius:16px;
+    background:var(--card-tint);border:1.5px solid var(--border-l);margin-bottom:12px;
+    transition:all .2s;
+  }
+  .skill-item:hover{border-color:var(--primary-l);background:var(--card-tint2);}
+  .skill-item .sk-icon{flex-shrink:0;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--primary-xl),var(--primary-xxl));color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}
+  .skill-item .sk-content h4{font-size:14.5px;font-weight:700;margin-bottom:4px;}
+  .skill-item .sk-content p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+  /* ===== Knowledge lists ===== */
+  .know-item{
+    padding:16px 18px;border-radius:14px;background:var(--card-tint);
+    border:1px solid var(--border-l);margin-bottom:12px;
+    transition:all .2s;
+  }
+  .know-item:hover{border-color:var(--primary-l);background:var(--card-tint2);}
+  .know-item h4{font-size:14.5px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+  .know-item h4 .ki-pin{width:8px;height:8px;border-radius:50%;background:var(--primary);flex-shrink:0;}
+  .know-item p{font-size:13px;color:var(--muted);line-height:1.65;}
+  .know-item .ki-links{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;}
+  .ki-link{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:5px 11px;border-radius:20px;font-size:11.5px;font-weight:700;
+    text-decoration:none;transition:all .2s;
+  }
+  .ki-link.douyin{background:#fff0f2;color:#e63850;}
+  .ki-link.douyin:hover{background:#ffe0e5;transform:translateY(-1px);}
+  .ki-link.xhs{background:#fff0f5;color:#e6406b;}
+  .ki-link.xhs:hover{background:#ffe0ec;transform:translateY(-1px);}
+
+  /* ===== Gaokao Countdown & Stats Bar ===== */
+  .stats-bar{
+    display:flex;gap:14px;margin-bottom:20px;flex-wrap:wrap;
+  }
+  .stat-pill{
+    flex:1;min-width:140px;
+    display:flex;align-items:center;gap:14px;
+    padding:16px 20px;border-radius:18px;
+    border:1.5px solid var(--border);
+    box-shadow:var(--shadow-sm);
+    transition:all .25s;
+  }
+  .stat-pill:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+  .stat-pill .sp-icon{
+    flex-shrink:0;width:42px;height:42px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .stat-pill .sp-icon svg{width:24px;height:24px;}
+  .stat-pill.gaokao{background:linear-gradient(135deg,#fff5e0 0%,#ffeed0 100%);border-color:#ffe0a0;}
+  .stat-pill.gaokao .sp-icon{background:linear-gradient(135deg,var(--cheese) 0%,var(--cheese-d) 100%);color:#fff;box-shadow:0 4px 12px rgba(245,200,66,.30);}
+  .stat-pill.tasks{background:linear-gradient(135deg,var(--primary-xxl) 0%,var(--primary-xl) 100%);border-color:var(--border);}
+  .stat-pill.tasks .sp-icon{background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);color:#fff;box-shadow:0 4px 12px rgba(155,127,224,.25);}
+  .stat-pill.done{background:linear-gradient(135deg,#e8f8ec 0%,#d4f0dc 100%);border-color:#b8e8c8;}
+  .stat-pill.done .sp-icon{background:linear-gradient(135deg,#6dd49a 0%,#4bc880 100%);color:#fff;box-shadow:0 4px 12px rgba(109,212,154,.25);}
+  .stat-pill .sp-num{font-size:28px;font-weight:800;line-height:1;color:var(--text);}
+  .stat-pill .sp-label{font-size:12px;color:var(--muted);font-weight:600;margin-top:3px;}
+  .stat-pill.gaokao .sp-num{color:var(--cheese-d);}
+
+  /* ===== Install App Bar ===== */
+  .install-bar{
+    position:fixed;bottom:0;left:0;right:0;z-index:998;
+    background:linear-gradient(135deg,#9b7fe0 0%,#b89cf5 100%);
+    color:#fff;display:flex;align-items:center;gap:12px;
+    padding:max(12px,env(safe-area-inset-bottom)) 16px;
+    box-shadow:0 -4px 24px rgba(124,95,214,.28);
+    animation:slideUp .4s ease;
+  }
+  @keyframes slideUp{from{transform:translateY(100%);}to{transform:none;}}
+  body.has-install-bar .main{padding-bottom:96px;}
+  .ib-info{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+  .ib-icon{font-size:26px;flex-shrink:0;}
+  .ib-title{font-size:14px;font-weight:800;line-height:1.3;}
+  .ib-sub{font-size:11.5px;opacity:.85;margin-top:2px;}
+  .ib-btn{
+    flex-shrink:0;background:#fff;color:var(--primary-d);
+    border:none;border-radius:24px;padding:10px 22px;
+    font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;
+    box-shadow:0 3px 10px rgba(0,0,0,.12);transition:transform .15s;
+  }
+  .ib-btn:active{transform:scale(.94);}
+  .ib-close{
+    flex-shrink:0;background:rgba(255,255,255,.2);color:#fff;
+    border:none;width:30px;height:30px;border-radius:50%;
+    font-size:18px;cursor:pointer;line-height:1;
+  }
+  /* iOS guide modal */
+  .ios-guide{
+    position:fixed;inset:0;z-index:1000;
+    background:rgba(74,63,107,.45);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    animation:fade .3s ease;
+  }
+  .ios-card{
+    background:#fff;border-radius:24px;padding:28px 24px;text-align:center;
+    max-width:340px;width:100%;box-shadow:0 16px 48px rgba(74,63,107,.3);
+    animation:pop .35s ease;
+  }
+  .ios-emoji{font-size:48px;margin-bottom:8px;}
+  .ios-card h3{font-size:18px;font-weight:800;color:var(--text);margin-bottom:16px;}
+  .ios-card ol{text-align:left;padding-left:20px;font-size:14px;color:var(--text-soft);line-height:2;}
+  .ios-card ol b{color:var(--primary-d);}
+  .ios-share{font-size:18px;}
+  .ios-tip{font-size:12.5px;color:var(--muted);margin:14px 0 18px;line-height:1.6;}
+  .ios-ok{
+    background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;
+    border:none;border-radius:24px;padding:12px 40px;font-size:15px;font-weight:700;
+    cursor:pointer;font-family:inherit;width:100%;
+  }
+
+  /* ===== Toast ===== */
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+    background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;
+    padding:13px 26px;border-radius:30px;
+    font-size:14px;font-weight:600;z-index:999;opacity:0;transition:all .35s ease;
+    box-shadow:0 8px 24px rgba(155,127,224,.30);pointer-events:none;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+  /* ===== Mobile ===== */
+  @media(max-width:768px){
+    :root{--side-w:var(--side-w-m);}
+    .sidebar{display:none;}
+    body{flex-direction:column;height:100vh;height:100dvh;overflow:hidden;}
+    .logo{padding:14px 0;justify-content:center;border-bottom:1px solid var(--border-l);}
+    .logo-text{display:none;}
+    .logo-badge{width:44px;height:44px;border-radius:14px;}
+    .logo-badge svg{width:30px;height:30px;}
+    .nav{padding:12px 6px;gap:6px;align-items:center;}
+    .nav-item{flex-direction:column;gap:4px;padding:10px 4px;border-radius:14px;justify-content:center;text-align:center;}
+    .nav-icon{width:30px;height:30px;}
+    .nav-icon svg{width:26px;height:26px;}
+    .nav-item span.lbl{font-size:10px;font-weight:600;line-height:1.1;}
+    .nav-item:hover{transform:none;}
+    .nav-item.active{transform:none;}
+    .side-foot{display:none;}
+    .main{margin-left:0;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(18px,calc(env(safe-area-inset-top) + 12px)) 12px calc(14px + env(safe-area-inset-bottom));}
+    .topbar h1{font-size:21px;}
+    .card{padding:16px 14px;border-radius:16px;}
+    .ci-chip{min-width:100%;}
+    .stats-bar{gap:10px;}
+    .stat-pill{min-width:100%;padding:14px 16px;}
+    .stat-pill .sp-num{font-size:24px;}
+    .qz-card .qz-body{padding-left:0;}
+    .qz-card .qz-head{gap:8px;}
+    .qz-card .qz-num{width:28px;height:28px;font-size:12px;}
+    .skill-item .sk-icon{width:30px;height:30px;font-size:13px;}
+
+    /* ===== Bottom Tab Bar ===== */
+    .bottom-nav{
+      display:flex;flex-shrink:0;
+      background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border-top:1px solid var(--border-l);
+      padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+      box-shadow:0 -4px 22px rgba(124,95,214,.12);
+    }
+    .bottom-nav .nav-item{
+      flex:1;flex-direction:column;gap:3px;align-items:center;justify-content:center;
+      padding:7px 2px;border-radius:14px;text-align:center;
+      color:var(--muted);background:transparent;border:none;
+    }
+    .bottom-nav .nav-icon{width:24px;height:24px;}
+    .bottom-nav .nav-icon svg{width:22px;height:22px;}
+    .bottom-nav .nav-item span.lbl{font-size:10.5px;font-weight:600;line-height:1.1;}
+    .bottom-nav .nav-item:hover{transform:none;background:transparent;color:var(--muted);}
+    .bottom-nav .nav-item.active{
+      background:var(--primary-xxl);color:var(--primary-d);transform:none;box-shadow:none;
+    }
+    .bottom-nav .nav-item.active .nav-icon{color:var(--primary-d);}
+    .install-bar{bottom:calc(66px + env(safe-area-inset-bottom));}
+    body.has-install-bar .main{padding-bottom:calc(140px + env(safe-area-inset-bottom));}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Install App Button (PWA) ===== -->
+<div id="installBar" class="install-bar" style="display:none;">
+  <div class="ib-info">
+    <span class="ib-icon">📲</span>
+    <div>
+      <div class="ib-title">安装凌楚汐工作台到手机</div>
+      <div class="ib-sub" id="ibSub">点击安装，像 App 一样全屏使用</div>
+    </div>
+  </div>
+  <button class="ib-btn" id="installBtn">安装</button>
+  <button class="ib-close" id="installClose">×</button>
+</div>
+
+<!-- iOS install guide modal -->
+<div id="iosGuide" class="ios-guide" style="display:none;">
+  <div class="ios-card">
+    <div class="ios-emoji">📱</div>
+    <h3>添加到主屏幕</h3>
+    <ol>
+      <li>点击底部 <b>分享</b> 按钮 <span class="ios-share">⬆️</span></li>
+      <li>选择 <b>「添加到主屏幕」</b></li>
+      <li>点击 <b>「添加」</b></li>
+    </ol>
+    <p class="ios-tip">安装后桌面会出现紫色芝士图标，点击即可全屏使用 ✨</p>
+    <button class="ios-ok" id="iosOk">知道了</button>
+  </div>
+</div>
+
+<!-- ===== Sidebar ===== -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-badge">
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cheese wedge -->
+        <path d="M6 30 L42 30 L24 12 Z" fill="#f5c842" stroke="#e6a820" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Cheese holes -->
+        <circle cx="16" cy="26" r="2.2" fill="#e6a820" opacity="0.4"/>
+        <circle cx="22" cy="22" r="1.5" fill="#e6a820" opacity="0.35"/>
+        <circle cx="30" cy="25" r="2.5" fill="#e6a820" opacity="0.4"/>
+        <circle cx="35" cy="27" r="1.3" fill="#e6a820" opacity="0.3"/>
+        <circle cx="26" cy="18" r="1.2" fill="#e6a820" opacity="0.3"/>
+        <!-- Cute face -->
+        <circle cx="19" cy="24" r="1.3" fill="#5a4a30"/>
+        <circle cx="27" cy="24" r="1.3" fill="#5a4a30"/>
+        <path d="M20 27 Q23 29 26 27" fill="none" stroke="#5a4a30" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-text">凌楚汐工作台<small>come on</small></div>
+  </div>
+  <nav class="nav" id="nav">
+    <a class="nav-item active" data-sec="today">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+      <span class="lbl">今日工作</span>
+    </a>
+    <a class="nav-item" data-sec="prep">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+      <span class="lbl">教学备课</span>
+    </a>
+    <a class="nav-item" data-sec="exam">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+      <span class="lbl">教师编制</span>
+    </a>
+    <a class="nav-item" data-sec="growth">
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+      <span class="lbl">个人提升</span>
+    </a>
+  </nav>
+  <div class="side-foot">© 凌楚汐 Workstation</div>
+</aside>
+
+<!-- ===== Main ===== -->
+<main class="main">
+  <div class="topbar">
+    <h1>凌楚汐<span class="dot">·</span>工作台</h1>
+    <div class="date-pill" id="datePill"></div>
+  </div>
+
+  <!-- ========== 今日工作 ========== -->
+  <section class="section active" id="sec-today">
+    <!-- 统计栏：高考倒计时 + 任务统计 -->
+    <div class="stats-bar">
+      <div class="stat-pill gaokao">
+        <div class="sp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <div class="sp-num" id="gaokaoDays">—</div>
+          <div class="sp-label">距 2027 高考还有</div>
+        </div>
+      </div>
+      <div class="stat-pill tasks">
+        <div class="sp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div>
+          <div class="sp-num" id="taskTotal">0</div>
+          <div class="sp-label">今日重点任务</div>
+        </div>
+      </div>
+      <div class="stat-pill done">
+        <div class="sp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <div>
+          <div class="sp-num" id="taskDone">0</div>
+          <div class="sp-label">已完成</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- 今日重点任务 -->
+      <div class="card" style="grid-column:1/-1;">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div><h2>今日重点任务</h2><div class="sub">每天由你自定义，完成后勾选即可</div></div>
+        </div>
+        <div class="task-input-row">
+          <input class="task-input" id="taskInput" placeholder="输入任务后回车或点击添加…" maxlength="80">
+          <button class="btn btn-primary" id="taskAddBtn">添加</button>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+      </div>
+
+      <!-- 备忘录便签 -->
+      <div class="card" style="grid-column:1/-1;">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+          <div><h2>备忘录便签</h2><div class="sub">随手记下灵感与待办，自动保存</div></div>
+        </div>
+        <textarea class="memo-area" id="memoArea" placeholder="在这里写下你的备忘…"></textarea>
+        <div class="memo-foot"><span id="memoCount">0 字</span><span id="memoSave">已保存</span></div>
+      </div>
+
+      <!-- 运动打卡 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M7 4h10"/></svg></div>
+          <div><h2>运动打卡</h2><div class="sub">每日运动半小时 · 每周3次即胜利</div></div>
+        </div>
+        <div class="ci-sub">
+          <div class="ci-chip" id="exChip">
+            <div class="ci-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="ci-info"><div class="ci-title">今日运动 30 分钟</div><div class="ci-meta">点击完成今日打卡</div></div>
+          </div>
+        </div>
+        <div class="week-dots" id="weekDots"></div>
+        <div class="streak-row">
+          <div><div class="streak-num" id="exWeekCount">0<span style="font-size:16px;color:var(--muted);"> / 3</span></div><div class="streak-label">本周已完成</div></div>
+          <div class="streak-fire" id="exFire">🔥</div>
+        </div>
+        <div class="victory-banner" id="exVictory">🎉 本周运动目标已达成！保持下去！</div>
+      </div>
+
+      <!-- 英语打卡 -->
+      <div class="card">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+          <div><h2>英语打卡</h2><div class="sub">单词10分钟 + 口语20分钟</div></div>
+        </div>
+        <div class="ci-sub">
+          <div class="ci-chip" id="enChip1">
+            <div class="ci-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="ci-info"><div class="ci-title">单词背诵 10 分钟</div><div class="ci-meta">点击完成</div></div>
+          </div>
+          <div class="ci-chip" id="enChip2">
+            <div class="ci-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="ci-info"><div class="ci-title">口语练习 20 分钟</div><div class="ci-meta">点击完成</div></div>
+          </div>
+        </div>
+        <div class="streak-row">
+          <div><div class="streak-num" id="enStreak">0</div><div class="streak-label">连续打卡天数</div></div>
+          <div class="streak-fire">📚</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 数据备份 -->
+    <div class="card" style="margin-top:20px;">
+      <div class="card-head">
+        <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+        <div><h2>数据备份</h2><div class="sub">导出打卡进度到文件，换手机前务必备份</div></div>
+      </div>
+      <div class="backup-row">
+        <button class="btn btn-primary" id="exportBtn">导出备份</button>
+        <button class="btn btn-ghost" id="importBtn">导入恢复</button>
+        <input type="file" id="importInput" accept=".json" style="display:none;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 教学备课 ========== -->
+  <section class="section" id="sec-prep">
+    <div class="topic-banner">
+      <div class="tb-tag">高三数学 · 人教版一轮复习</div>
+      <div class="tb-name" id="topicName">—</div>
+      <div class="tb-prog" id="topicProg">—</div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+          <div><h2>字母题训练</h2><div class="sub">按一轮复习顺序 · 每日更新3道子母题</div></div>
+        </div>
+        <div id="quizList"></div>
+        <div class="ci-sub" style="margin-top:15px;margin-bottom:0;">
+          <div class="ci-chip" id="prepQuizChip">
+            <div class="ci-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="ci-info"><div class="ci-title">今日字母题打卡</div><div class="ci-meta" id="prepQuizMeta">完成3道子母题后点击</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg></div>
+          <div><h2>解题技巧</h2><div class="sub">按一轮复习顺序 · 每日更新3个技巧</div></div>
+        </div>
+        <div id="skillList"></div>
+        <div class="ci-sub" style="margin-top:15px;margin-bottom:0;">
+          <div class="ci-chip" id="prepSkillChip">
+            <div class="ci-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="ci-info"><div class="ci-title">今日技巧打卡</div><div class="ci-meta" id="prepSkillMeta">完成3个技巧学习后点击</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 教师编制 ========== -->
+  <section class="section" id="sec-exam">
+    <div class="ci-sub" style="margin-bottom:20px;">
+      <div class="ci-chip" id="examChip">
+        <div class="ci-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="ci-info"><div class="ci-title">今日编制学习打卡</div><div class="ci-meta" id="examChipMeta">完成今日知识点学习后点击</div></div>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card" style="grid-column:1/-1;">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18l-4-2-4 2-4-2z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+          <div><h2>每日教育时政</h2><div class="sub">每日更新 · 关注教育政策动态</div></div>
+        </div>
+        <div id="newsList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div><h2>教育学知识点</h2><div class="sub">每日5个 · 按教材顺序推进</div></div>
+        </div>
+        <div id="eduList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 0-5 5c0 2 1 3 1 5M12 2a5 5 0 0 1 5 5c0 2-1 3-1 5"/><circle cx="12" cy="14" r="7"/></svg></div>
+          <div><h2>心理学知识点</h2><div class="sub">每日5个 · 按教材顺序推进</div></div>
+        </div>
+        <div id="psyList"></div>
+      </div>
+      <div class="card" style="grid-column:1/-1;">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+          <div><h2>简答题背诵</h2><div class="sub">每日2题 · 教育学到心理学顺序 · 含口诀</div></div>
+        </div>
+        <div class="ci-sub" style="margin:0 0 14px;">
+          <div class="ci-chip" id="essayChip">
+            <div class="ci-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="ci-info"><div class="ci-title">今日背诵打卡</div><div class="ci-meta" id="essayChipMeta">完成2题背诵后点击</div></div>
+          </div>
+        </div>
+        <div id="essayList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 个人提升 ========== -->
+  <section class="section" id="sec-growth">
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8a2 2 0 0 1 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><h2>美妆穿搭</h2><div class="sub">每日更新 · 附抖音视频链接</div></div>
+        </div>
+        <div id="beautyList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2a4 4 0 0 0-4 4c0 2 1 3 1 5a3 3 0 0 0 6 0c0-2 1-3 1-5a4 4 0 0 0-4-4z"/><path d="M11 13v9M8 22h6"/></svg></div>
+          <div><h2>养生</h2><div class="sub">每日更新 · 附抖音视频链接</div></div>
+        </div>
+        <div id="healthList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Bottom Tab Nav (mobile) ===== -->
+<nav class="bottom-nav" id="bottomNav">
+  <a class="nav-item active" data-sec="today">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+    <span class="lbl">今日工作</span>
+  </a>
+  <a class="nav-item" data-sec="prep">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+    <span class="lbl">教学备课</span>
+  </a>
+  <a class="nav-item" data-sec="exam">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+    <span class="lbl">教师编制</span>
+  </a>
+  <a class="nav-item" data-sec="growth">
+    <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg></span>
+    <span class="lbl">个人提升</span>
+  </a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================================================================
+   凌楚汐 工作台  —  数据与逻辑
+================================================================ */
+(function(){
+  "use strict";
+  var $=function(s){return document.querySelector(s);};
+  var $$=function(s){return document.querySelectorAll(s);};
+  var EPOCH=new Date('2026-07-27T00:00:00');
+  var LS='xzj_ws_';
+
+  /* ---------- 日期工具 ---------- */
+  function todayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function dayIndex(){return Math.max(0,Math.floor((new Date()-EPOCH)/86400000));}
+  function fmtDate(){var d=new Date(),w=['日','一','二','三','四','五','六'];return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 · 星期'+w[d.getDay()];}
+  function weekStart(){var d=new Date();d.setHours(0,0,0,0);var day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d;}
+  function LSget(k,def){try{var v=localStorage.getItem(LS+k);return v?JSON.parse(v):def;}catch(e){return def;}}
+  function LSset(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}}
+
+  $('#datePill').textContent=fmtDate();
+
+  /* ---------- 高考倒计时 ---------- */
+  function renderGaokao(){
+    var now=new Date();
+    var gk=new Date('2027-06-07T00:00:00');
+    var days=Math.ceil((gk-now)/86400000);
+    $('#gaokaoDays').textContent=days;
+  }
+  renderGaokao();
+
+  /* ---------- 导航 ---------- */
+  $$('.nav-item').forEach(function(it){
+    it.addEventListener('click',function(){
+      $$('.nav-item').forEach(function(n){n.classList.remove('active');});
+      it.classList.add('active');
+      $$('.section').forEach(function(s){s.classList.remove('active');});
+      $('#sec-'+it.dataset.sec).classList.add('active');
+      window.scrollTo(0,0);
+    });
+  });
+
+  /* ---------- Toast ---------- */
+  var toastT;
+  function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},1900);}
+
+  /* ================================================================
+     今日重点任务
+  ================================================================== */
+  var taskInput=$('#taskInput'),taskList=$('#taskList'),taskAddBtn=$('#taskAddBtn');
+  var tk=LS+'tasks_'+todayKey();
+
+  function getTasks(){return LSget('tasks_'+todayKey(),[]);}
+  function saveTasks(t){LSset('tasks_'+todayKey(),t);}
+
+  function renderTasks(){
+    var ts=getTasks();
+    var doneCount=0;
+    ts.forEach(function(t){if(t.done)doneCount++;});
+    $('#taskTotal').textContent=ts.length;
+    $('#taskDone').textContent=doneCount;
+    if(!ts.length){taskList.innerHTML='<div class="empty-hint">还没有任务，添加你的第一个今日重点任务吧 ✨</div>';return;}
+    taskList.innerHTML='';
+    ts.forEach(function(t,i){
+      var li=document.createElement('li');
+      li.className='task-item'+(t.done?' done':'');
+      li.innerHTML='<div class="task-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><span class="task-text"></span><button class="task-del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>';
+      li.querySelector('.task-text').textContent=t.text;
+      li.querySelector('.task-check').addEventListener('click',function(){
+        ts[i].done=!ts[i].done;saveTasks(ts);renderTasks();
+        if(ts[i].done)toast('任务完成，真棒！');
+      });
+      li.querySelector('.task-del').addEventListener('click',function(){
+        ts.splice(i,1);saveTasks(ts);renderTasks();
+      });
+      taskList.appendChild(li);
+    });
+  }
+  function addTask(){
+    var v=taskInput.value.trim();
+    if(!v)return;
+    var ts=getTasks();ts.push({text:v,done:false});saveTasks(ts);
+    taskInput.value='';renderTasks();
+  }
+  taskAddBtn.addEventListener('click',addTask);
+  taskInput.addEventListener('keydown',function(e){if(e.key==='Enter')addTask();});
+  renderTasks();
+
+  /* ================================================================
+     备忘录便签
+  ================================================================== */
+  var memo=$('#memoArea'),memoCount=$('#memoCount'),memoSave=$('#memoSave');
+  var memoT;
+  memo.value=LSget('memo','')||'';
+  memoCount.textContent=(memo.value.length)+' 字';
+  memo.addEventListener('input',function(){
+    memoCount.textContent=memo.value.length+' 字';
+    memoSave.textContent='保存中…';
+    clearTimeout(memoT);
+    memoT=setTimeout(function(){
+      LSset('memo',memo.value);
+      memoSave.textContent='已保存';
+    },500);
+  });
+
+  /* ================================================================
+     英语打卡  (单词10min + 口语20min)
+  ================================================================== */
+  var enKey=LS+'en_checkin';
+  function getEn(){return LSget('en_checkin',{streak:0,lastFull:'',history:[]});}
+  function saveEn(e){LSset('en_checkin',e);}
+  function renderEn(){
+    var e=getEn(),tk=todayKey();
+    var d1=e.history&&e.history[tk]&&e.history[tk].v;
+    var d2=e.history&&e.history[tk]&&e.history[tk].s;
+    $('#enChip1').classList.toggle('done',!!d1);
+    $('#enChip2').classList.toggle('done',!!d2);
+    $('#enStreak').textContent=e.streak||0;
+  }
+  function toggleEn(which){
+    var e=getEn(),tk=todayKey();
+    if(!e.history)e.history={};
+    if(!e.history[tk])e.history[tk]={};
+    var field=which==='v'?'v':'s';
+    e.history[tk][field]=!e.history[tk][field];
+    // 计算连续天数：当两个都完成才算当天完成
+    var bothDone=e.history[tk].v&&e.history[tk].s;
+    var wasToday=(e.lastFull===tk);
+    if(bothDone&&!wasToday){
+      // 昨天是否完成？
+      var yd=new Date();yd.setDate(yd.getDate()-1);
+      var yk=yd.getFullYear()+'-'+String(yd.getMonth()+1).padStart(2,'0')+'-'+String(yd.getDate()).padStart(2,'0');
+      if(e.lastFull===yk){e.streak=(e.streak||0)+1;}
+      else{e.streak=1;}
+      e.lastFull=tk;
+      toast('英语打卡完成！已连续 '+(e.streak)+' 天 🎉');
+    }else if(!bothDone&&wasToday){
+      // 取消完成
+      e.lastFull='';e.streak=Math.max(0,(e.streak||0)-1);
+    }
+    saveEn(e);renderEn();
+  }
+  $('#enChip1').addEventListener('click',function(){toggleEn('v');});
+  $('#enChip2').addEventListener('click',function(){toggleEn('s');});
+  renderEn();
+
+  /* ================================================================
+     运动打卡  (每周3次胜利)
+  ================================================================== */
+  function getEx(){return LSget('ex_checkin',{weeks:{}});}
+  function saveEx(e){LSset('ex_checkin',e);}
+  function exWeekKey(){var w=weekStart();return w.getFullYear()+'-'+String(w.getMonth()+1).padStart(2,'0')+'-'+String(w.getDate()).padStart(2,'0');}
+  function renderEx(){
+    var e=getEx(),wk=exWeekKey();
+    if(!e.weeks[wk])e.weeks[wk]={};
+    var w=e.weeks[wk];
+    var todayIdx=(new Date().getDay()+6)%7; // 周一=0
+    // 今日是否打卡
+    var dayKeys=['mon','tue','wed','thu','fri','sat','sun'];
+    var todayDone=w[dayKeys[todayIdx]];
+    $('#exChip').classList.toggle('done',!!todayDone);
+    var count=0;dayKeys.forEach(function(k){if(w[k])count++;});
+    $('#exWeekCount').innerHTML=count+'<span style="font-size:16px;color:var(--muted);"> / 3</span>';
+    // 周历圆点
+    var lbl=['一','二','三','四','五','六','日'];
+    var html='';
+    for(var i=0;i<7;i++){
+      var cls='wd-dot';
+      if(w[dayKeys[i]])cls+=' done';
+      if(i===todayIdx)cls+=' today';
+      html+='<div class="wday"><div class="'+cls+'">'+(w[dayKeys[i]]?'✓':lbl[i])+'</div></div>';
+    }
+    $('#weekDots').innerHTML=html;
+    $('#exVictory').classList.toggle('show',count>=3);
+    $('#exFire').textContent=count>=3?'🏆':'🔥';
+  }
+  $('#exChip').addEventListener('click',function(){
+    var e=getEx(),wk=exWeekKey();
+    if(!e.weeks[wk])e.weeks[wk]={};
+    var dayKeys=['mon','tue','wed','thu','fri','sat','sun'];
+    var ti=(new Date().getDay()+6)%7;
+    e.weeks[wk][dayKeys[ti]]=!e.weeks[wk][dayKeys[ti]];
+    var wasVictory=false;var cnt=0;dayKeys.forEach(function(k){if(e.weeks[wk][k])cnt++;});
+    saveEx(e);renderEx();
+    if(e.weeks[wk][dayKeys[ti]])toast('运动打卡成功！');
+  });
+  renderEx();
+
+  /* ================================================================
+     教学备课 — 一轮复习顺序 + 字母题/解题技巧
+  ================================================================== */
+  var TOPICS=[
+    "集合的概念与运算","常用逻辑用语","函数及其表示","函数的单调性与最值","函数的奇偶性与周期性",
+    "二次函数与幂函数","指数与指数函数","对数与对数函数","函数的图象","函数与方程",
+    "导数的概念与运算","导数与函数的单调性","导数与函数的极值最值","导数的综合应用",
+    "任意角与弧度制、三角函数概念","同角三角函数基本关系与诱导公式","三角函数的图象与性质",
+    "三角恒等变换","正弦定理与余弦定理","平面向量的概念及线性运算","平面向量基本定理及坐标表示",
+    "平面向量的数量积","数列的概念与简单表示","等差数列","等比数列","数列的综合应用",
+    "不等关系与不等式","一元二次不等式及其解法","二元一次不等式组与线性规划","基本不等式",
+    "空间几何体的结构特征及三视图","空间几何体的表面积与体积","空间点线面之间的位置关系",
+    "直线平面平行的判定与性质","直线平面垂直的判定与性质","空间向量及其运算","立体几何中的向量方法",
+    "直线的方程","两条直线的位置关系","圆的方程","直线与圆、圆与圆的位置关系","椭圆","双曲线","抛物线",
+    "直线与圆锥曲线的位置关系","圆锥曲线的综合应用","随机抽样","用样本估计总体","变量间的相关关系",
+    "随机事件的概率","古典概型与几何概型","离散型随机变量及其分布","二项分布与正态分布",
+    "分类加法与分步乘法计数原理","排列与组合","二项式定理"
+  ];
+
+  // 按类别的内容池
+  var CAT_MAP={
+    "集合的概念与运算":"setlogic","常用逻辑用语":"setlogic",
+    "函数及其表示":"func","函数的单调性与最值":"func","函数的奇偶性与周期性":"func","二次函数与幂函数":"func","指数与指数函数":"func","对数与对数函数":"func","函数的图象":"func","函数与方程":"func",
+    "导数的概念与运算":"deriv","导数与函数的单调性":"deriv","导数与函数的极值最值":"deriv","导数的综合应用":"deriv",
+    "任意角与弧度制、三角函数概念":"trig","同角三角函数基本关系与诱导公式":"trig","三角函数的图象与性质":"trig","三角恒等变换":"trig","正弦定理与余弦定理":"trig",
+    "平面向量的概念及线性运算":"vec","平面向量基本定理及坐标表示":"vec","平面向量的数量积":"vec",
+    "数列的概念与简单表示":"seq","等差数列":"seq","等比数列":"seq","数列的综合应用":"seq",
+    "不等关系与不等式":"ineq","一元二次不等式及其解法":"ineq","二元一次不等式组与线性规划":"ineq","基本不等式":"ineq",
+    "空间几何体的结构特征及三视图":"solid","空间几何体的表面积与体积":"solid","空间点线面之间的位置关系":"solid","直线平面平行的判定与性质":"solid","直线平面垂直的判定与性质":"solid","空间向量及其运算":"solid","立体几何中的向量方法":"solid",
+    "直线的方程":"analy","两条直线的位置关系":"analy","圆的方程":"analy","直线与圆、圆与圆的位置关系":"analy","椭圆":"analy","双曲线":"analy","抛物线":"analy","直线与圆锥曲线的位置关系":"analy","圆锥曲线的综合应用":"analy",
+    "随机抽样":"prob","用样本估计总体":"prob","变量间的相关关系":"prob","随机事件的概率":"prob","古典概型与几何概型":"prob","离散型随机变量及其分布":"prob","二项分布与正态分布":"prob",
+    "分类加法与分步乘法计数原理":"count","排列与组合":"count","二项式定理":"count"
+  };
+
+  var QUIZ={
+    setlogic:[
+      {t:"集合的交并补综合运算",d:"母题：已知集合 A={x|x²-5x+6≤0}，B={x|x²-3x+2>0}，求 A∩B 与 A∪(∁ᵤB)。<b>子题</b>：将条件改为含参集合 A={x|mx²-5x+6≤0}，讨论 m 的取值对结果的影响。",a:"A={x|2<=x<=3}，B={x|x<1或x>2}。A∩B={x|2<=x<=3}；A∪(CuB)中CuB={x|1<=x<=2}，故A∪(CuB)={x|1<=x<=3}。子题：m=0时A={x|x<=6/5}，需讨论m正负及判别式。"},
+      {t:"集合关系与充分必要条件",d:"母题：设集合 A、B，判断 A⊆B 与 A∩B=A 的关系，并用充分必要条件表述。<b>子题</b>：若 A={x|a-1<x<a+1}，B={x|1<x<3}，求 A⊆B 时 a 的范围。",a:"A∩B=A等价于A是B的子集。子题：A含于B需a-1>=1且a+1<=3，即2<=a<=2，故a=2。"},
+      {t:"含参集合的分类讨论",d:"母题：已知 A={x|x²+px+q=0}，B={x|x²-3x+2=0}，A∩B=B，A∪B={1,2,3}，求 p、q。<b>子题</b>：若 A∩B={2}，重新求解。",a:"A∩B=B说明B含于A，A∪B={1,2,3}说明A={1,2,3}，故p=-6,q=8。子题：A∩B={2}时A={1,2,3}，B={2}，重新求解。"},
+      {t:"命题的否定与逆否命题",d:"母题：写出命题“若 x²=1 则 x=1”的逆命题、否命题、逆否命题并判断真假。<b>子题</b>：判断“∀x∈R，x²+x+1>0”的否定及其真假。",a:"逆命题：若x=1则x²=1（真）；否命题：若x²≠1则x≠1（真）；逆否命题：若x≠1则x²≠1（假，x=-1时）。子题：否定为存在x使x²+x+1<=0，原命题为真（判别式<0）。"},
+      {t:"韦恩图解决集合计数",d:"母题：某班45人，参加数学竞赛28人，物理22人，两科都参加10人，求都不参加的人数。<b>子题</b>：增加化学竞赛，三科都参加3人，重新求解。",a:"都不参加=45-28-22+10=5人。子题：用容斥原理三集合公式求解。"},
+      {t:"集合的新定义运算",d:"母题：定义 A-B={x|x∈A 且 x∉B}，已知 A、B 求 A-B 与 B-A。<b>子题</b>：验证 (A-B)∪(B-A)=A△B 的对称差性质。",a:"A-B={x|x∈A且x∉B}，即A与B补的交。对称差A△B=(A-B)∪(B-A)，验证即可。"}
+    ],
+    func:[
+      {t:"分段函数的综合应用",d:"母题：已知 f(x)={x²+1,x≤0; 2x,x>0}，求 f(f(-1)) 的值及 f(x) 的值域。<b>子题</b>：若增加 g(x)=f(x)+m 有两个零点，求 m 范围。",a:"f(f(-1))=f(1²+1)=f(2)=2×2=4。值域[0,+∞)。子题：g(x)=f(x)+m有两个零点需m∈(-1,0)。"},
+      {t:"函数单调性的定义法证明",d:"母题：用定义证明 f(x)=x+a/x (a>0) 在 (0,√a) 单调递减。<b>子题</b>：求 f(x) 在 [1,4] 上的最小值（a=2 时）。",a:"取x1<x2，f(x1)-f(x2)=(x1-x2)(1-a/(x1x2))，当0<x1<x2<√a时为负，故递减。子题：a=2时最小值在x=√2处，f(√2)=2√2。"},
+      {t:"函数奇偶性与周期性综合",d:"母题：f(x) 是奇函数且满足 f(x+2)=-f(x)，求 f(2026)。<b>子题</b>：若 f(1)=3，求 f(0)+f(1)+…+f(2026)。",a:"f(x+2)=-f(x)得周期T=4，f(2026)=f(2)=-f(0)=0。子题：一个周期内和为0，2027=4×506+3，和为f(0)+f(1)+f(2)=0+3+0=3。"},
+      {t:"指数对数函数比较大小",d:"母题：比较 0.2^1.3、1.3^0.2、log₁.₃0.2 的大小。<b>子题</b>：比较 log₂3、log₃4、log₄5 的大小。",a:"0.2^1.3<1，1.3^0.2>1，log1.3(0.2)<0，故log<0.2^1.3<1.3^0.2。子题：log2(3)<log3(4)<log4(5)（利用换底公式分析）。"},
+      {t:"函数图象的变换与识别",d:"母题：将 y=f(x) 的图象先向左平移2个单位，再关于x轴对称，得到 y=-f(x+2)，求原图象。<b>子题</b>：已知变换后图象过 (3,1)，求原函数满足的条件。",a:"反过来：先关于x轴对称得y=-f(x)，再右移2得y=-f(x-2)即为原图象。子题：代入(3,1)得-f(1)=1即f(1)=-1。"},
+      {t:"函数零点分布问题",d:"母题：f(x)=x³-3x+a 有三个不同零点，求 a 的范围。<b>子题</b>：若 f(x)=|x²-4|+a 有三个零点，求 a。",a:"f在x=±1取极值，有三个零点需f(-1)×f(1)<0即(a+2)(a-2)<0，a∈(-2,2)。子题：|x²-4|+a有三零点需a=4。"},
+      {t:"二次函数在闭区间上的最值",d:"母题：求 f(x)=x²-2ax+1 在 [0,2] 上的最大值（含参 a）。<b>子题</b>：求最小值并分类讨论对称轴位置。",a:"对称轴x=a，分a<0、0<=a<1、1<=a<2、a>=2四类讨论最大值。子题：最小值在x=a处（当0<=a<=2），分类讨论。"},
+      {t:"抽象函数的性质推导",d:"母题：已知 f(x+y)=f(x)+f(y)+1，f(1)=2，求 f(3) 与通项规律。<b>子题</b>：证明 g(x)=f(x)+1 为正比例函数。",a:"f(2)=5，f(3)=8，通项f(n)=2ⁿ-1。子题：g(x)=f(x)+1满足g(x+y)=g(x)g(y)，故g(x)=2ˣ。"}
+    ],
+    deriv:[
+      {t:"导数的几何意义与切线",d:"母题：求曲线 y=x³-3x²+2 在点 (1,0) 处的切线方程。<b>子题</b>：求过点 (1,0) 但不以该点为切点的所有切线。",a:"f(1)=0，导数f(1)=3-6=-3，切线y=-3(x-1)即y=-3x+3。子题：设切点(x0,x0³-3x0²+2)，过(1,0)求解。"},
+      {t:"利用导数研究单调性",d:"母题：求 f(x)=x³-3x+1 的单调区间与极值。<b>子题</b>：若 f(x)=x³+ax²+bx 有极值，求 a²-3b 的符号。",a:"导数=3x²-3=3(x+1)(x-1)，增(-∞,-1)∪(1,+∞)，减(-1,1)，极大值f(-1)=3，极小值f(1)=-1。子题：a²-3b>0时有极值。"},
+      {t:"导数证明不等式",d:"母题：证明当 x>0 时，eˣ>1+x+½x²。<b>子题</b>：证明 ln x ≤ x-1 (x>0)。",a:"令g(x)=eˣ-1-x-x²/2，g导数=eˣ-1-x>0(x>0)，g(0)=0，故g(x)>0。子题：令h(x)=x-1-ln x，h(1)=0，在x>1增。"},
+      {t:"导数与零点个数",d:"母题：讨论 f(x)=eˣ-ax 有几个零点（a∈R）。<b>子题</b>：求 f(x)=x-ln x-m 的零点个数。",a:"a<=0时1个，0<a<1/e时2个，a=1/e时1个，a>1/e时0个。子题：x-ln x最小值1，m<1两零点，m=1一个，m>1无。"},
+      {t:"含参导数的分类讨论",d:"母题：求 f(x)=½x²-aln x 的单调区间（a>0）。<b>子题</b>：若 f(x)≥1 恒成立，求 a 范围。",a:"导数=x-a/x=(x²-a)/x。a>0时减(0,√a)增(√a,+∞)。子题：f(√a)=a/2-aln(√a)>=1，解得a范围。"},
+      {t:"导数中的双变量问题",d:"母题：f(x)=ln x，若 f(x₁)-f(x₂)<a(x₁-x₂) 对 x₁>x₂>0 恒成立，求 a 范围。<b>子题</b>：证明 ln x ≤ x/e。",a:"即(ln x1-ln x2)/(x1-x2)<a，由中值定理等价于1/x<a对x>0恒成立，故a>0即可。子题：令g(x)=ln x-x/e，g(e)=0，故ln x<=x/e。"}
+    ],
+    trig:[
+      {t:"三角函数定义与象限符号",d:"母题：已知角 α 终边过点 P(-3,4)，求 sinα、cosα、tanα。<b>子题</b>：若 tanα=2，求 (sinα+cosα)/(sinα-cosα)。",a:"r=5，sinα=4/5，cosα=-3/5，tanα=-4/3。子题：原式=(2+1)/(2-1)=3。"},
+      {t:"同角关系与诱导公式化简",d:"母题：化简 sin(π-α)·cos(3π-α) / sin(π/2+α)。<b>子题</b>：已知 sinα+cosα=1/3，求 sinα·cosα 与 tanα+cotα。",a:"原式=sinα·(-cosα)/cosα=-sinα。子题：sinαcosα=(1-1/9)/2=4/9，tanα+cotα=9/4。"},
+      {t:"三角函数图象变换",d:"母题：将 y=sin x 的图象变为 y=sin(2x+π/3)，写出变换步骤。<b>子题</b>：已知 f(x)=A sin(ωx+φ) 的图象，求 A、ω、φ。",a:"先横坐标缩半得y=sin2x，再左移π/6得y=sin(2x+π/3)。注意先伸缩后平移，平移量需除以ω。"},
+      {t:"三角恒等变换求值",d:"母题：已知 cosα=4/5，α∈(0,π/2)，求 sin2α 与 cos(α+π/6)。<b>子题</b>：求 tan(α/2) 的值。",a:"sinα=3/5，sin2α=24/25，cos(α+π/6)=4√3/5-3/10。子题：tan(α/2)=(3/5)/(9/5)=1/3。"},
+      {t:"正余弦定理解三角形",d:"母题：△ABC 中 a=2,b=√3,A=60°，求 B 和 c。<b>子题</b>：若改为 b=2,c=√3，判断解的个数。",a:"由正弦定理sinB=√3×sin60°/2=3/4，B=arcsin(3/4)，c由余弦定理求。子题：用余弦定理判断解的个数。"},
+      {t:"三角形中的最值问题",d:"母题：△ABC 中 A=60°，求 sinB+sinC 的最大值。<b>子题</b>：求 b+c 的最大值。",a:"B+C=120°，sinB+sinC=2sin60°cos((B-C)/2)<=√3。子题：b+c=2R(sinB+sinC)<=2R√3。"}
+    ],
+    vec:[
+      {t:"向量的线性运算与几何意义",d:"母题：在 △ABC 中，D 为 BC 中点，用 AB、AC 表示 AD。<b>子题</b>：若 D 分 BC 为 1:2，重新表示。",a:"AD=(AB+AC)/2。子题：AD=AB+AC/3（D分BC为1:2时）。"},
+      {t:"向量共线与共面的判定",d:"母题：已知 a=(1,2)，b=(m,4)，求 m 使 a∥b。<b>子题</b>：三点 A(1,2),B(3,m),C(m+1,6) 共线，求 m。",a:"a∥b需1×4-2m=0，m=2。子题：AB=(2,m-2)，BC=(m-2,4)，共线需2×4=(m-2)²，解m。"},
+      {t:"向量数量积的坐标运算",d:"母题：a=(2,1),b=(3,-1)，求 a·b 与夹角。<b>子题</b>：求向量 a 在 b 方向上的投影。",a:"a·b=6-1=5，cosθ=5/(√5×√10)=√2/2，θ=45°。子题：投影=5/√10=√10/2。"},
+      {t:"向量在几何中的应用",d:"母题：用向量法证明三角形中线交于一点（重心）。<b>子题</b>：用向量法求重心坐标公式。",a:"设重心G，GA+GB+GC=0，用向量证明三中线交于同一点。子题：重心坐标=((x1+x2+x3)/3,(y1+y2+y3)/3)。"},
+      {t:"向量模与夹角的最值",d:"母题：已知 |a|=2,|b|=3,a·b=3，求 |a+b|。<b>子题</b>：求 a 与 a-b 的夹角。",a:"|a+b|²=4+9+6=19，|a+b|=√19。子题：a·(a-b)=1，|a-b|²=7，cosθ=1/(2√7)。"}
+    ],
+    seq:[
+      {t:"等差数列通项与前n项和",d:"母题：等差数列 {aₙ} 中 a₃=7,a₅+a₇=26，求 aₙ 与 Sₙ。<b>子题</b>：求使 Sₙ 最大的 n 值。",a:"a1+2d=7，2a1+10d=26，解得a1=3,d=2，an=2n+1，Sn=n(n+2)。子题：Sn递增无最大值。"},
+      {t:"等比数列通项与前n项和",d:"母题：等比数列 {bₙ} 中 b₂=6,b₅=48，求 bₙ。<b>子题</b>：求 Sₙ 及 q=1 时的讨论。",a:"q³=8，q=2，b1=3，bn=3×2ⁿ⁻¹。子题：Sn=3(2ⁿ-1)，q=1时Sn=3n。"},
+      {t:"an与Sn的关系",d:"母题：已知 Sₙ=2n²-3n，求 aₙ。<b>子题</b>：若 Sₙ=3·2ⁿ-3，求 aₙ。",a:"n>=2时an=Sn-Sn-1=4n-5，a1=S1=-1符合。子题：n>=2时an=3×2ⁿ⁻²，a1=3不符，需分n=1和n>=2。"},
+      {t:"递推数列求通项",d:"母题：a₁=1，aₙ₊₁=2aₙ+1，求 aₙ（构造法）。<b>子题</b>：若 aₙ₊₁=aₙ+2n，求 aₙ（累加法）。",a:"构造bn=an+1，bn+1=2bn，bn=2ⁿ，an=2ⁿ-1。子题：an+1-an=2n，累加得an=n²+n。"},
+      {t:"数列求和方法",d:"母题：求 1/(1·2)+1/(2·3)+…+1/n(n+1) 的和（裂项）。<b>子题</b>：求 1+3+5+…+(2n-1) 的和（分组）。",a:"裂项1/(n(n+1))=1/n-1/(n+1)，和=n/(n+1)。子题：1+3+5+...+(2n-1)=n²。"},
+      {t:"数列的综合应用",d:"母题：某企业第一年产值为 a，每年增长率为 r，求第 n 年产值与总产值。<b>子题</b>：若前5年增长10%，后5年增长8%，求10年总产值。",a:"第n年产值a(1+r)ⁿ，总产值=a((1+r)ⁿ-1)/r。子题：分两段求和。"}
+    ],
+    ineq:[
+      {t:"一元二次不等式的解法",d:"母题：解不等式 x²-5x+6<0。<b>子题</b>：解含参不等式 x²-(a+1)x+a<0。",a:"(x-2)(x-3)<0，解(2,3)。子题：(x-a)(x-1)<0，讨论a与1大小。"},
+      {t:"基本不等式求最值",d:"母题：已知 x>0,y>0，x+y=8，求 xy 的最大值。<b>子题</b>：若 xy=16，求 1/x+4/y 的最小值。",a:"xy<=(x+y)²/4=16，最大值16。子题：1/x+4/y>=2√(4/(xy))，最小值1。"},
+      {t:"线性规划求目标函数最值",d:"母题：在约束 x+y≥2,x-y≤2,x≤3 下，求 z=2x+y 的最大值。<b>子题</b>：求 z=x²+y² 的最大值。",a:"画可行域，z=2x+y在(3,1)处取最大值7。子题：z=x²+y²在顶点处取最大。"},
+      {t:"不等式恒成立问题",d:"母题：x²+ax+1≥0 对 x∈[1,2] 恒成立，求 a 范围。<b>子题</b>：若改为存在性成立，重新求解。",a:"f(x)=x²+ax+1在[1,2]上min>=0，对称轴x=-a/2分类讨论。子题：存在性只需min<=0。"},
+      {t:"绝对值不等式",d:"母题：解 |x-1|+|x+2|≥5。<b>子题</b>：求 |x-1|+|x+2| 的最小值。",a:"零点x=1,x=-2分三段，解x<=-3或x>=2。子题：最小值在x∈[-2,1]时为3。"}
+    ],
+    solid:[
+      {t:"空间几何体的三视图还原",d:"母题：某几何体三视图均为直角三角形，判断几何体形状并求体积。<b>子题</b>：若俯视图为正方形，侧视图为三角形，判断形状。",a:"三视图均为直角三角形可能是三棱锥。子题：俯视图正方形+侧视图三角形可能是正四棱锥。"},
+      {t:"几何体的表面积与体积",d:"母题：正三棱锥底面边长为 a，侧棱长为 2a，求体积与表面积。<b>子题</b>：求其内切球半径。",a:"高h=√(4a²-a²/3)，V=(1/3)(√3/4)a²h。子题：内切球半径用等体积法求。"},
+      {t:"线面平行的判定与性质",d:"母题：在正方体中证明某直线与某平面平行。<b>子题</b>：若条件改为长方体，结论是否仍成立。",a:"用线面平行判定定理证明。子题：长方体中结论仍成立。"},
+      {t:"线面垂直的判定与性质",d:"母题：证明正方体中体对角线垂直于某截面。<b>子题</b>：求该截面面积。",a:"用线面垂直判定定理（两条相交直线垂直）。子题：截面面积用勾股定理计算。"},
+      {t:"空间向量求二面角",d:"母题：建立空间直角坐标系，用向量法求二面角的余弦值。<b>子题</b>：判断二面角是锐角还是钝角。",a:"求两平面法向量n1,n2，cosθ=|n1·n2|/(|n1||n2|)。子题：由法向量方向判断锐钝。"},
+      {t:"空间距离的计算",d:"母题：用向量法求点到平面的距离。<b>子题</b>：求异面直线所成角。",a:"d=|n·P0+D|/|n|。子题：异面直线所成角用向量夹角公式。"}
+    ],
+    analy:[
+      {t:"直线方程与距离最值",d:"母题：在直线 l 上求一点 P 使其到两定点距离之和最小。<b>子题</b>：求距离之差最大值。",a:"利用对称点，距离之和最小。子题：距离之差最大用另一侧对称点。"},
+      {t:"圆的方程与切线",d:"母题：求过点 (1,2) 与圆 x²+y²=1 相切的直线方程。<b>子题</b>：讨论斜率不存在的情况。",a:"设切线y-2=k(x-1)，圆心到直线距离=1，解k=3/4。另检查x=1也是切线。子题：斜率不存在时x=1满足。"},
+      {t:"直线与圆的位置关系",d:"母题：已知直线与圆相交，求弦长。<b>子题</b>：若弦长为定值，求直线斜率范围。",a:"弦长=2√(r²-d²)。子题：弦长定值则d定值。"},
+      {t:"椭圆的标准方程与性质",d:"母题：椭圆过点 (2,0) 和 (0,1)，求标准方程与离心率。<b>子题</b>：若离心率 e=1/2，重新求解。",a:"过(2,0)和(0,1)得a=2,b=1，e=√3/2。子题：e=1/2时方程x²/4+y²/3=1。"},
+      {t:"双曲线的渐近线与离心率",d:"母题：双曲线渐近线为 y=±(3/4)x，求离心率。<b>子题</b>：若焦点在 y 轴，重新求解。",a:"b/a=3/4，e=√(1+9/16)=5/4。子题：焦点在y轴时e=5/4。"},
+      {t:"抛物线的焦点弦性质",d:"母题：过抛物线 y²=4x 焦点的弦 AB，求 |AB| 的最小值。<b>子题</b>：证明 x₁x₂=定值。",a:"|AB|=x1+x2+4>=4（通径最短）。子题：x1x2=1（定值）。"},
+      {t:"直线与圆锥曲线的交点",d:"母题：直线 y=kx+1 与椭圆 x²/4+y²=1 相交，求 k 范围。<b>子题</b>：求弦中点轨迹方程。",a:"代入得(1+4k²)x²+8kx=0，判别式>0恒成立。子题：中点消k得轨迹。"},
+      {t:"圆锥曲线中的定点定值",d:"母题：证明过椭圆某定点的弦满足某定值。<b>子题</b>：设直线过定点，求证斜率之和为定值。",a:"联立椭圆用韦达定理化简。子题：设直线过定点求证定值。"}
+    ],
+    prob:[
+      {t:"分层抽样与系统抽样",d:"母题：某校高一600人、高二500人、高三400人，用分层抽样抽取30人，求各年级抽取人数。<b>子题</b>：若改为系统抽样，求抽样间距。",a:"分层按比例：高一18人，高二15人，高三12人。子题：系统抽样间距50。"},
+      {t:"频率分布直方图的应用",d:"母题：根据频率分布直方图求中位数、平均数与方差。<b>子题</b>：估计落在某区间的概率。",a:"中位数在面积=0.5处，平均数=Σxi×fi。子题：用频率估计概率。"},
+      {t:"回归方程的计算与预测",d:"母题：已知 x、y 的数据，求回归直线方程并预测。<b>子题</b>：计算相关系数并判断相关性。",a:"b=Σ(xi-x̄)(yi-ȳ)/Σ(xi-x̄)²，a=ȳ-bx̄。子题：|r|越接近1相关性越强。"},
+      {t:"古典概型的概率计算",d:"母题：从5人中选3人，求至少2人优秀的概率。<b>子题</b>：若有放回抽取，重新计算。",a:"至少2人优秀=C(3,2)C(2,1)+C(3,3)=4，P=2/5。子题：有放回时3³=27种。"},
+      {t:"几何概型的概率",d:"母题：在区间 [0,2] 上随机取两数 x,y，求 x²+y²≤4 的概率。<b>子题</b>：求 x+y≤2 的概率。",a:"正方形面积4，圆面积π，P=π/4。子题：三角形面积2，P=1/2。"},
+      {t:"离散型随机变量的分布列",d:"母题：某射手命中率0.8，射击3次，求 X=命中次数的分布列与期望。<b>子题</b>：求方差。",a:"X~B(3,0.8)，E(X)=2.4。子题：D(X)=0.48。"},
+      {t:"二项分布与正态分布",d:"母题：X~B(10,0.4)，求 E(X) 与 D(X)。<b>子题</b>：若 Y~N(2,4)，求 P(Y>4)。",a:"E(X)=4，D(X)=2.4。子题：P(Y>4)=P(Z>1)=0.1587。"}
+    ],
+    count:[
+      {t:"两个计数原理的应用",d:"母题：从甲地到乙地有3条路，乙地到丙地有2条路，求甲到丙的走法。<b>子题</b>：增加直达路线后的走法。",a:"3×2=6种。子题：加直达后7种。"},
+      {t:"排列问题",d:"母题：5人站成一排，甲不在两端的不同站法。<b>子题</b>：甲乙相邻的站法。",a:"5!-2×4!=72种。子题：甲乙相邻=4!×2=48种。"},
+      {t:"组合问题",d:"母题：从6男4女中选3人，至少1女的选法。<b>子题</b>：恰好2男1女的选法。",a:"至少1女=C(10,3)-C(6,3)=100。子题：恰好2男1女=C(6,2)C(4,1)=60。"},
+      {t:"排列组合综合",d:"母题：将4个不同小球放入3个不同盒子，每盒至少1个，求放法。<b>子题</b>：盒子相同时的放法。",a:"容斥：3⁴-C(3,1)×2⁴+C(3,2)=36种。子题：盒子相同时隔板法C(3,2)=3。"},
+      {t:"二项式定理的展开",d:"母题：求 (x+1/x)⁶ 展开式中的常数项。<b>子题</b>：求展开式中 x² 的系数。",a:"常数项r=3，T4=C(6,3)=20。子题：x²系数r=2，C(6,2)=15。"},
+      {t:"二项式系数的性质",d:"母题：(1+2x)⁵ 展开式中各项系数之和。<b>子题</b>：求系数最大的项。",a:"令x=1，系数和=3⁵=243。子题：系数最大项k=3或4。"}
+    ]
+  };
+
+  var SKILL={
+    setlogic:[
+      {t:"数轴法解集合运算",d:"将集合转化为数轴上的区间，画图标注交并补，直观快速得出结果。"},
+      {t:"端点值的取舍检验",d:"集合运算时注意端点是否取等，代入检验端点是否满足不等式。"},
+      {t:"韦恩图辅助计数",d:"涉及集合元素个数时画韦恩图，标注各区域数量，避免重复或遗漏。"},
+      {t:"命题否定要换量词",d:"全称命题的否定是存在命题，量词与结论同时否定，注意 ∃ 与 ∀ 的互换。"},
+      {t:"新定义题先翻译",d:"遇到集合新定义运算，先用定义将符号翻译为熟悉的交并补，再运算。"},
+      {t:"含参集合分类讨论",d:"参数影响集合范围时，按参数与端点的关系分类，画出不同情况的数轴。"}
+    ],
+    func:[
+      {t:"分段函数分段处理",d:"分段函数求值先判断自变量所在区间，代入对应解析式；求值域需分段求再取并集。"},
+      {t:"单调性定义四步走",d:"取值—作差—变形—定号，作差后因式分解是关键，定号时注意分母符号。"},
+      {t:"奇偶性先看定义域",d:"判断奇偶性首先看定义域是否关于原点对称，再验证 f(-x) 与 f(x) 的关系。"},
+      {t:"比较大小找中间量",d:"指数对数比较大小，常借助 0、1 等中间量，或利用单调性转化为同底比较。"},
+      {t:"图象变换口诀",d:"左加右减（x 变换）、上加下减（y 变换），绝对值加在 x 上翻折左右、加在整体上翻折上下。"},
+      {t:"零点问题数形结合",d:"函数零点转化为方程根或图象交点，画图判断交点个数，含参时分离参数。"},
+      {t:"二次函数最值看开口和对称轴",d:"闭区间上二次函数最值，比较对称轴与区间位置关系，开口方向决定最值在端点还是顶点。"},
+      {t:"抽象函数赋值法",d:"抽象函数问题用赋特殊值法（如 x=y=0 或 x=y），逐步推出函数值与结构。"}
+    ],
+    deriv:[
+      {t:"切线问题先求导",d:"切线斜率=该点导数值，注意区分“在某点切线”与“过某点切线”，后者需设切点求解。"},
+      {t:"单调性看导数符号",d:"f'(x)>0 增，f'(x)<0 减，列表法清晰展示单调区间，注意导数为零的点是分界。"},
+      {t:"不等式证明构造函数",d:"证明 f(x)>g(x) 构造 h(x)=f(x)-g(x)，证 h(x)min>0；或构造乘积形式。"},
+      {t:"零点个数分离参数",d:"f(x)=g(x) 零点个数，分离参数 a=g(x)/f(x)，画图看交点个数。"},
+      {t:"含参讨论先求导根",d:"含参导数问题，先求 f'(x)=0 的根，按参数与根的关系分类讨论单调性。"},
+      {t:"双变量问题构造差函数",d:"双变量 x₁>x₂ 不等式，构造 h(x)=f(x)-kx，利用单调性比较。"}
+    ],
+    trig:[
+      {t:"三角函数定义先定象限",d:"终边上点的坐标定三角函数值符号，先判断角所在象限，再确定正负。"},
+      {t:"诱导公式奇变偶不变",d:"口诀“奇变偶不变，符号看象限”，π/2 的奇数倍变名，偶数倍不变名。"},
+      {t:"图象变换先ω后φ",d:"y=Asin(ωx+φ) 变换：先平移 φ/ω，再缩放 ω；或先缩放再平移，注意顺序。"},
+      {t:"恒等变换先统一角",d:"三角恒等求值先统一角（化倍角、半角），再用同角关系，注意角的范围定符号。"},
+      {t:"解三角形先定类型",d:"已知两边一角用余弦定理，已知两角一边用正弦定理，注意大边对大角判断解的个数。"},
+      {t:"三角形最值化统一定量",d:"三角形中求最值，用正弦定理统一为角的函数，或用余弦定理统一为边，再求最值。"}
+    ],
+    vec:[
+      {t:"基底表示法",d:"选不共线向量为基底，将目标向量用基底线性表示，注意系数对应。"},
+      {t:"坐标法运算更直接",d:"向量问题建系用坐标运算，数量积、模、夹角都可直接用坐标公式。"},
+      {t:"共线判别用叉积为零",d:"二维向量 a∥b ⟺ x₁y₂-x₂y₁=0，坐标运算快速判定。"},
+      {t:"数量积求夹角与模",d:"a·b=|a||b|cosθ，求夹角先算数量积与模，注意 θ∈[0,π]。"},
+      {t:"向量法证几何题建系",d:"几何证明题建系用向量，将几何关系转化为坐标运算，化繁为简。"},
+      {t:"投影公式记牢",d:"a 在 b 方向投影=|a|cosθ=(a·b)/|b|，注意投影可正可负。"}
+    ],
+    seq:[
+      {t:"基本量法求通项",d:"等差等比数列，用基本量（首项、公差/公比）列方程组求解。"},
+      {t:"an=Sn-Sn-1 注意 n≥2",d:"由 Sₙ 求 aₙ 用 aₙ=Sₙ-Sₙ₋₁（n≥2），需单独验证 n=1 是否成立。"},
+      {t:"构造法化等比",d:"aₙ₊₁=paₙ+q 型递推，构造 aₙ₊₁+c=p(aₙ+c) 化为等比数列。"},
+      {t:"累加累乘求通项",d:"aₙ₊₁-aₙ=f(n) 用累加法；aₙ₊₁/aₙ=f(n) 用累乘法。"},
+      {t:"裂项相消求和",d:"形如 1/[n(n+1)] 的通项裂为 1/n-1/(n+1)，相消后剩首尾两项。"},
+      {t:"错位相减求和",d:"等差×等比的数列求和，各项乘公比后错位相减，化简为等比求和。"}
+    ],
+    ineq:[
+      {t:"二次不等式先看开口和判别式",d:"解一元二次不等式，先化标准式，看开口方向与 Δ，画抛物线定解集。"},
+      {t:"基本不等式验证等号条件",d:"用 a+b≥2√(ab) 求最值，必须验证等号成立条件（a=b），否则最值取不到。"},
+      {t:"1的代换巧用",d:"已知 ax+by=1 求 1/x+1/y 最值，用“1的代换”构造基本不等式。"},
+      {t:"线性规划画可行域",d:"画约束条件确定的可行域，目标函数平移找最值，注意整数解。"},
+      {t:"恒成立分离参数",d:"不等式恒成立问题，分离参数后转化为求函数最值，a≥f(x)max 或 a≤f(x)min。"}
+    ],
+    solid:[
+      {t:"三视图还原画直观图",d:"三视图还原几何体，长对正、高平齐、宽相等，画直观图判断形状。"},
+      {t:"体积公式选对底和高",d:"柱锥台球体积公式记牢，计算时选合适的底面与高，注意单位换算。"},
+      {t:"线面平行找三角形中位线",d:"证明线面平行，在面内找一条与已知直线平行的线，常用三角形中位线或平行四边形。"},
+      {t:"线面垂直用判定定理",d:"证线面垂直，证直线与面内两条相交直线都垂直，注意“相交”二字。"},
+      {t:"建系用向量法求角",d:"建空间直角坐标系，求二面角用两个半平面的法向量夹角，注意方向。"},
+      {t:"点到面距离用法向量",d:"点到平面距离 d=|AP·n|/|n|，A 为面上点，n 为法向量。"}
+    ],
+    analy:[
+      {t:"直线方程选合适形式",d:"点斜式、斜截式、两点式、截距式，根据已知条件选最简便的形式。"},
+      {t:"切线问题设点代入",d:"过圆外点求切线，设切点用点到圆心距离等于半径；注意斜率不存在的情况。"},
+      {t:"弦长公式记牢",d:"弦长 |AB|=√(1+k²)·|x₁-x₂|，或用弦心距 d 与半径 r：|AB|=2√(r²-d²)。"},
+      {t:"椭圆方程待定系数",d:"设椭圆标准方程，根据已知条件列方程组求 a、b，注意焦点位置。"},
+      {t:"设而不求韦达定理",d:"直线与圆锥曲线联立，设交点坐标但不解出，用韦达定理整体代换。"},
+      {t:"焦点弦性质直接用",d:"抛物线焦点弦 AB，|AB|=x₁+x₂+p，焦半径公式直接应用。"},
+      {t:"定点定值设直线方程",d:"定点定值问题，设直线 y=kx+m 联立曲线，用韦达定理化简，令 k 系数为零得定点。"},
+      {t:"点差法求中点弦斜率",d:"中点弦问题用点差法，两点代入作差求斜率，注意检验直线与曲线是否相交。"}
+    ],
+    prob:[
+      {t:"分层抽样按比例",d:"分层抽样各层抽取人数按比例分配，抽样比=样本量/总量。"},
+      {t:"直方图面积即频率",d:"频率分布直方图中，小矩形面积=频率，高=频率/组距，中位数在面积平分处。"},
+      {t:"回归直线过样本中心",d:"回归直线必过样本中心点 (x̄,ȳ)，用此性质简化计算与预测。"},
+      {t:"古典概型列举法",d:"样本空间有限时用列举法（树状图、表格），确保等可能性，注意有序无序。"},
+      {t:"几何概型测度比",d:"几何概型概率=事件区域测度/样本区域测度，线段用长度，平面用面积。"},
+      {t:"二项分布期望方差公式",d:"X~B(n,p)，E(X)=np，D(X)=np(1-p)，直接套用不展开。"},
+      {t:"正态分布化标准正态",d:"Y~N(μ,σ²)，用 Z=(Y-μ)/σ 化为标准正态，查表求概率，注意对称性。"}
+    ],
+    count:[
+      {t:"分类用加分步用乘",d:"完成一件事的分类用加法原理，分步用乘法原理，先判断是分类还是分步。"},
+      {t:"排列组合先选后排",d:"既选又排的问题，先组合选出再排列排好，或直接用排列数。"},
+      {t:"相邻捆绑不相邻插空",d:"相邻问题用捆绑法视为整体，不相邻问题用插空法先排其他再插空。"},
+      {t:"特殊元素优先排",d:"有限制条件的元素或位置优先安排，再排其余元素。"},
+      {t:"二项式通项公式",d:"(a+b)ⁿ 通项 T_{r+1}=C(n,r)a^{n-r}b^r，令 x 的指数为零求常数项。"},
+      {t:"赋值法求系数和",d:"二项式系数和=2ⁿ，各项系数和令 x=1 代入，注意区分系数与二项式系数。"}
+    ]
+  };
+
+  function pick3(pool,offset){
+    // 从池中按 offset 偏移取3个，循环
+    var out=[],n=pool.length;
+    for(var i=0;i<3;i++){out.push(pool[(offset*3+i)%n]);}
+    return out;
+  }
+
+  /* ---- 教学备课打卡状态 ---- */
+  var prepState=LSget('prep_state',{topicIndex:0,quizChecked:false,skillChecked:false,completedDate:''});
+  function savePrepState(){LSset('prep_state',prepState);}
+  // 开启时检查：如果上次完成日期不是今天，则推进一个专题
+  (function checkPrepAdvance(){
+    var tk=todayKey();
+    if(prepState.completedDate && prepState.completedDate<tk){
+      prepState.topicIndex++;
+      prepState.quizChecked=false;
+      prepState.skillChecked=false;
+      prepState.completedDate='';
+      savePrepState();
+    }
+  })();
+
+  function renderPrep(){
+    var ti=prepState.topicIndex%TOPICS.length;
+    var topic=TOPICS[ti];
+    var cat=CAT_MAP[topic]||'func';
+    var qPool=QUIZ[cat]||QUIZ.func;
+    var sPool=SKILL[cat]||SKILL.func;
+    var qOffset=Math.floor(prepState.topicIndex/TOPICS.length);
+    var qs=pick3(qPool,qOffset+ti);
+    var ss=pick3(sPool,qOffset+ti);
+
+    $('#topicName').textContent='第 '+(ti+1)+' 讲：'+topic;
+    $('#topicProg').textContent='复习进度 '+(ti+1)+'/'+TOPICS.length;
+
+    var qh='';
+    qs.forEach(function(q,i){
+      var ansHtml=q.a?'<div class="qz-ans-toggle" onclick="this.classList.toggle(\'open\');this.nextElementSibling.classList.toggle(\'show\');">查看答案 <span class="arrow">▼</span></div><div class="qz-ans">'+q.a+'</div>':'';
+      qh+='<div class="qz-card"><div class="qz-head"><div class="qz-num">'+(i+1)+'</div><div class="qz-title">'+q.t+'</div><span class="qz-tag">子母题</span></div><div class="qz-body">'+q.d+'</div>'+ansHtml+'</div>';
+    });
+    $('#quizList').innerHTML=qh;
+
+    var sh='';
+    ss.forEach(function(s,i){
+      sh+='<div class="skill-item"><div class="sk-icon">'+(i+1)+'</div><div class="sk-content"><h4>'+s.t+'</h4><p>'+s.d+'</p></div></div>';
+    });
+    $('#skillList').innerHTML=sh;
+
+    // 打卡状态
+    var bothDone=prepState.quizChecked&&prepState.skillChecked;
+    $('#prepQuizChip').classList.toggle('done',!!prepState.quizChecked);
+    $('#prepSkillChip').classList.toggle('done',!!prepState.skillChecked);
+    if(prepState.quizChecked){
+      $('#prepQuizMeta').textContent=bothDone?'今日已完成，明日解锁下一讲':'已打卡';
+    }else{
+      $('#prepQuizMeta').textContent='完成3道子母题后点击';
+    }
+    if(prepState.skillChecked){
+      $('#prepSkillMeta').textContent=bothDone?'今日已完成，明日解锁下一讲':'已打卡';
+    }else{
+      $('#prepSkillMeta').textContent='完成3个技巧学习后点击';
+    }
+  }
+  function togglePrepCheckin(which){
+    var tk=todayKey();
+    if(which==='quiz'){
+      prepState.quizChecked=!prepState.quizChecked;
+    }else{
+      prepState.skillChecked=!prepState.skillChecked;
+    }
+    if(prepState.quizChecked&&prepState.skillChecked){
+      prepState.completedDate=tk;
+      toast('今日备课打卡完成！明日解锁下一讲 🎉');
+    }else{
+      prepState.completedDate='';
+    }
+    savePrepState();
+    renderPrep();
+  }
+  $('#prepQuizChip').addEventListener('click',function(){togglePrepCheckin('quiz');});
+  $('#prepSkillChip').addEventListener('click',function(){togglePrepCheckin('skill');});
+  renderPrep();
+
+  /* ================================================================
+     教师编制 — 教育时政 / 教育学 / 心理学 (每日轮换)
+  ================================================================== */
+  var NEWS=[
+    "教育部推进“双减”政策持续落实，要求减轻义务教育阶段学生作业负担和校外培训负担，强化学校教育主阵地作用。",
+    "新一轮高考综合改革稳步推进，多省份实行“3+1+2”模式，强调学生综合素质评价与选科指导。",
+    "教育部加强新时代中小学科学教育，倡导在“双减”中做好科学教育加法，培养创新人才。",
+    "《未成年人学校保护规定》实施，明确学校应当建立防治学生欺凌的制度，保护学生身心健康。",
+    "义务教育新课标聚焦核心素养，强调跨学科主题学习，推动课程内容与真实情境结合。",
+    "教育部推进教育数字化战略，建设国家智慧教育平台，促进优质教育资源均衡共享。",
+    "加强新时代中小学思政课建设，推动大中小学思政教育一体化，落实立德树人根本任务。",
+    "深化新时代教育评价改革，破除“五唯”顽疾，建立多元综合评价体系。"
+  ];
+  /* 教育学 — 按教师招聘考试教材顺序 */
+  var EDU=[
+    {t:"第一章·教育的起源",d:"生物起源说（利托尔诺、沛西·能）认为教育源于动物本能；心理起源说（孟禄）认为源于儿童对成人无意识模仿；劳动起源说（马克思）认为教育源于生产劳动，是马克思主义观点。"},
+    {t:"第一章·古代教育发展",d:"中国最早的学校始于夏商；西周“学在官府”形成六艺（礼乐射御书数）；春秋孔子私学、古希腊斯巴达重军事雅典重和谐；封建教育科举制与欧洲骑士教育、教会教育并行。"},
+    {t:"第一章·近现代教育特征",d:"近代教育特征：国家加强干预、初等义务教育普及、教育世俗化、法制化；20世纪后教育终身化、全民化、民主化、多元化、现代化、信息化成为趋势。"},
+    {t:"第一章·《学记》教育思想",d:"《学记》是中国也是世界最早的教育专著，提出“教学相长”“启发诱导”“藏息相辅”“长善救失”“豫时孙摩”等原则，比西方夸美纽斯早1800多年。"},
+    {t:"第一章·教育学独立标志",d:"1632年夸美纽斯《大教学论》标志教育学成为独立学科，提出班级授课制与泛智教育；1806年赫尔巴特《普通教育学》标志教育学成为科学，提出“传统教育三中心”（教师、教材、课堂）。"},
+    {t:"第一章·杜威与现代教育",d:"杜威《民主主义与教育》提出“教育即生活”“学校即社会”“从做中学”，主张“现代教育三中心”（儿童、经验、活动），与赫尔巴特传统教育相对。"},
+    {t:"第二章·教育与生产力",d:"生产力决定教育的发展规模与速度、人才培养规格、教育内容与手段；教育对生产力有反作用：再生产劳动力、再生产科学知识、推进科技创新（教育的经济功能）。"},
+    {t:"第二章·教育与政治经济制度",d:"政治经济制度决定教育的性质、领导权、受教育权和教育目的；教育为政治经济培养人才、传播思想意识、促进民主化。教育与政治经济制度相互制约，教育具有相对独立性。"},
+    {t:"第二章·教育与文化",d:"文化影响教育的内容、价值取向和教育方式；教育具有传递、保存、创新文化的功能。教育的文化功能：筛选、整理、传递、更新。"},
+    {t:"第二章·教育的相对独立性",d:"教育具有自身的历史继承性与发展规律，不完全受政治经济和生产力决定；教育与社会发展存在不平衡性，可能超前或滞后于政治经济发展。"},
+    {t:"第三章·人身心发展的规律",d:"①顺序性：由低到高，循序渐进；②阶段性：不同年龄阶段不同特征，分阶段教育；③不平衡性：同一方面不同速、不同方面不同步，抓关键期；④互补性：扬长避短；⑤个别差异性：因材施教。"},
+    {t:"第三章·影响人发展的因素",d:"遗传提供物质前提和可能性；环境把可能性变为现实；学校教育起主导作用（有目的有计划有组织）；个体主观能动性是决定性因素，是身心发展的动力。"},
+    {t:"第三章·学校教育的主导作用",d:"学校教育具有目的性、计划性、组织性、系统性，规定人的发展方向，给人较全面深远的影响。但学校教育不能超越遗传和环境的限制，也不能代替个体主观能动性。"},
+    {t:"第四章·教育目的概述",d:"教育目的是教育活动的总方向，是教育活动的出发点和最终归宿。教育目的与教育方针既有联系又有区别：教育方针包含教育目的，还包括教育性质和实现途径。"},
+    {t:"第四章·教育目的的理论",d:"社会本位论（涂尔干、孔德、凯兴斯泰纳）主张教育为社会服务；个人本位论（卢梭、裴斯泰洛齐、福禄贝尔）主张教育为个人发展；我国教育目的理论基础是马克思主义关于人的全面发展学说。"},
+    {t:"第四章·我国教育目的",d:"培养德智体美劳全面发展的社会主义建设者和接班人。基本特征：要求德智体美劳全面发展、与生产劳动相结合、坚持社会主义方向。"},
+    {t:"第五章·教育制度概述",d:"教育制度指一个国家或地区各级各类教育机构与组织的体系及其各项规定。学校教育制度（学制）是教育制度的核心，规定各级各类学校的性质、任务、入学条件、修业年限及相互关系。"},
+    {t:"第五章·我国学制沿革",d:"1902年壬寅学制（首个颁布未实施）；1904年癸卯学制（首个实施的现代学制）；1912年壬子癸丑学制（废除读经，男女同校）；1922年壬戌学制（新学制，六三三制，沿用至今）。"},
+    {t:"第五章·义务教育与终身教育",d:"义务教育是国家统一实施的所有适龄儿童少年必须接受的教育，具有强制性、免费性、普及性。终身教育由保罗·朗格朗提出，贯穿人的一生，面向全体社会成员。"},
+    {t:"第六章·课程概述与类型",d:"课程是实现教育目的的基本途径。按内容分学科课程与活动课程；按组织分分科课程与综合课程；按呈现分显性课程与隐性课程；按选修分必修与选修；按管理分国家、地方、校本课程。"},
+    {t:"第六章·课程内容三层次",d:"课程计划（国家教育主管部门制定的有关教学和教育工作的指导性文件）、课程标准（每门学科以纲要形式编写的有关教学内容的指导性文件）、教材（依据课标编写的教学用书，主体是教科书）。"},
+    {t:"第六章·新课程改革",d:"核心理念：为了每一位学生的发展。课程结构：小学综合、初中分科与综合结合、高中分科为主；课程评价：发展性评价，破除唯分数论；增设综合实践活动课；实行三级课程管理。"},
+    {t:"第七章·教学过程基本规律",d:"①间接经验与直接经验相结合（以间接经验为主）；②掌握知识与发展智力相统一（教学的发展性）；③传授知识与思想品德教育相统一（教学的教育性，赫尔巴特提出）；④教师主导与学生主体相统一。"},
+    {t:"第七章·八大教学原则",d:"启发性（苏格拉底产婆术）、直观性（荀子闻见知行）、巩固性（孔子温故知新）、循序渐进（学记孙）、因材施教（孔子）、理论联系实际、量力性（墨子、可接受性）、科学性与教育性相统一。"},
+    {t:"第七章·常用教学方法",d:"以语言传递为主：讲授法、谈话法、讨论法、读书指导法；以直观感知为主：演示法、参观法；以实际训练为主：练习法、实验法、实习作业法。选择依据：教学目的、内容、学生特点、教师条件。"},
+    {t:"第七章·教学组织形式",d:"班级授课制是基本形式（夸美纽斯创立），优点是高效经济，缺点是难以因材施教。此外有个别教学、分组教学、道尔顿制、特朗普制（大班小班个别结合）、设计教学法（克伯屈，废除班级授课制）。"},
+    {t:"第七章·教学评价类型",d:"按功能分：诊断性评价（教学前）、形成性评价（教学中）、总结性评价（教学后）；按基准分：相对性评价（排名）、绝对性评价（达标）、个体内差异评价（自身纵向比较）。"},
+    {t:"第八章·德育过程与规律",d:"德育过程是培养学生知、情、意、行（道德认识、道德情感、道德意志、道德行为）的过程。德育过程规律：学生知情意行诸因素统一发展、在活动和交往中形成、品德形成是长期反复逐步提高的过程。"},
+    {t:"第八章·德育原则",d:"方向性原则、疏导原则（循循善诱）、因材施教原则、知行统一原则、尊重信任与严格要求相结合原则、正面教育与纪律约束相结合原则、长善救失原则、教育影响一致性与连贯性原则、集体教育与个别教育相结合原则。"},
+    {t:"第八章·德育方法",d:"说服教育法（讲道理）、榜样示范法（用他人高尚品德影响学生）、实际锻炼法（组织实践活动）、情感陶冶法（创设情境感染）、品德修养指导法（自我教育）、品德评价法（表扬批评奖励惩罚）。"},
+    {t:"第九章·班主任工作",d:"班主任是班级工作的组织者、领导者、教育者。了解和研究学生是前提；组建和培养班集体是中心工作（确立目标、组建核心、建立秩序、组织活动）；做好个别教育（优等生中等生后进生）。"},
+    {t:"第九章·班级管理",d:"班级管理内容包括班级组织建设、制度建设、教学管理和活动管理。管理模式：常规管理、平行管理（马卡连柯，集体与个人平行）、民主管理、目标管理。处理好突发事件是班主任的基本功。"}
+  ];
+  /* 心理学 — 按教师招聘考试教材顺序 */
+  var PSY=[
+    {t:"第一章·心理学研究对象",d:"心理学研究心理现象及其规律，包括心理过程（认知、情绪情感、意志）和个性心理（个性倾向性：需要动机兴趣；个性心理特征：能力气质性格）。心理现象又称心理活动。"},
+    {t:"第一章·心理的实质",d:"心理是脑的机能，脑是心理的器官；心理是客观现实的能动反映，客观现实是心理的源泉。神经系统的基本活动方式是反射，反射弧是实现反射的结构基础。"},
+    {t:"第一章·心理学主要流派",d:"构造主义（冯特、铁钦纳，研究意识结构）；机能主义（詹姆士、杜威，研究意识功能）；行为主义（华生，研究行为，反对研究意识）；精神分析（弗洛伊德，研究潜意识）；人本主义（马斯洛、罗杰斯）；认知心理学（奈瑟，研究信息加工）。"},
+    {t:"第二章·感觉与知觉",d:"感觉是人脑对直接作用于感觉器官的客观事物个别属性的反映。感觉适应（暗适应明适应）；知觉是人脑对客观事物整体的反映，具有选择性、整体性、理解性、恒常性四大特性。"},
+    {t:"第二章·注意的种类",d:"无意注意（无目的，不需意志努力，由刺激物特点引起）；有意注意（有目的，需意志努力，由任务驱动）；有意后注意（有目的但不需意志努力，如熟练阅读）。教学中应交替运用三种注意。"},
+    {t:"第二章·注意的品质",d:"注意的广度（同一时间能清楚把握的对象数量）、注意的稳定性（保持在一定对象上的时间，反面是分散）、注意的分配（同时进行多种活动）、注意的转移（主动从一个对象转到另一个）。"},
+    {t:"第二章·记忆的种类",d:"按内容分：形象记忆、逻辑记忆、情绪记忆、运动记忆；按时间分：瞬时记忆（0.25-2秒）、短时记忆（1分钟以内，容量7±2组块）、长时记忆（1分钟以上，容量无限）。"},
+    {t:"第二章·记忆过程与遗忘",d:"记忆过程包括识记、保持、再认或回忆。艾宾浩斯遗忘曲线表明遗忘进程不均衡，先快后慢、呈负加速。复习策略：及时复习、分散复习、尝试回忆与反复阅读结合、过度学习达150%。"},
+    {t:"第二章·思维的特征与种类",d:"思维具有间接性和概括性两大特征。按凭借物分：动作思维、形象思维、抽象思维；按方向分：聚合思维、发散思维；按创新程度分：常规思维、创造性思维。"},
+    {t:"第二章·问题解决",d:"问题解决阶段：发现问题、理解问题、提出假设、检验假设。影响因素：已有的知识经验、定势与功能固着、原型启发、情绪与动机状态。定势可能有积极作用也可能有消极影响。"},
+    {t:"第二章·想象",d:"想象是人脑对已有表象进行加工改造形成新形象的过程。无意想象（如梦）与有意想象（再造想象、创造想象、幻想）。幻想是创造想象的特殊形式，分为理想与空想。"},
+    {t:"第三章·情绪与情感",d:"情绪是人对客观事物是否满足需要而产生的态度体验，具有情境性、激动性、暂时性。情感具有稳定性、深刻性、持久性。情绪状态：心境（微弱持久）、激情（强烈短暂）、应激（紧急应对）。"},
+    {t:"第三章·情感的种类",d:"道德感（按道德标准评价时产生的体验）、理智感（认知活动中的体验，如求知欲）、美感（审美体验）。情感的功能：适应、动机、组织、信号功能。"},
+    {t:"第三章·意志与意志品质",d:"意志是人自觉确定目的、克服困难、实现目的的心理过程。意志行动特征：有明确目的、与克服困难相联系、以随意动作为基础。意志品质：自觉性、果断性、坚韧性、自制性。"},
+    {t:"第四章·需要与动机",d:"马斯洛需要层次理论：生理—安全—归属与爱—尊重—求知—审美—自我实现（由低到高）。动机是引起和维持个体活动并使之朝向一定目标的内部动力，分为生理性动机与社会性动机。"},
+    {t:"第四章·能力",d:"能力是直接影响活动效率使活动顺利完成的个性心理特征。按适应性分一般能力（智力）与特殊能力；按创造性分模仿能力与创造能力。智力理论：斯皮尔曼二因素论、加德纳多元智力理论、斯滕伯格三元智力论。"},
+    {t:"第四章·气质",d:"气质是表现在心理活动强度、速度、灵活性等方面的动力特征，天生无好坏之分。四种气质类型：胆汁质（强不平衡，兴奋型）、多血质（强平衡灵活，活泼型）、黏液质（强平衡不灵活，安静型）、抑郁质（弱，抑制型）。"},
+    {t:"第四章·性格",d:"性格是人对现实的稳定态度和习惯化的行为方式，是个性心理特征的核心，有好坏之分。性格结构特征：态度特征、意志特征、情绪特征、理智特征。性格形成受遗传、家庭、学校、社会影响。"},
+    {t:"第五章·社会知觉偏差",d:"首因效应（第一印象，最初信息影响大）；近因效应（最近信息影响大）；晕轮效应（一好百好，以偏概全）；刻板印象（对某群体固定看法）；投射效应（以己度人）。教学中教师应避免这些偏差。"},
+    {t:"第六章·皮亚杰认知发展",d:"①感知运动阶段(0-2岁)：客体永久性；②前运算阶段(2-7岁)：自我中心、泛灵论、不可逆；③具体运算阶段(7-11岁)：守恒、去自我中心、可逆；④形式运算阶段(11岁+)：抽象逻辑思维。"},
+    {t:"第六章·维果茨基最近发展区",d:"最近发展区=儿童现有发展水平（独立解决问题）与潜在发展水平（在成人指导下解决问题）之间的差距。“教学应当走在发展的前面”，教师提供“脚手架”帮助学生跨越最近发展区。"},
+    {t:"第六章·埃里克森人格发展",d:"八阶段理论：信任对怀疑(0-1.5岁)、自主对羞怯(1.5-3岁)、主动对内疚(3-6岁)、勤奋对自卑(6-12岁)、同一性对混乱(12-18岁)、亲密对孤独(18-25岁)、繁殖对停滞(25-65岁)、完善对绝望(65岁+)。青少年期核心是建立自我同一性。"},
+    {t:"第七章·行为主义学习理论",d:"巴甫洛夫经典条件反射（中性刺激与无条件刺激配对形成条件反射，获得与消退、泛化与分化）；斯金纳操作条件反射（强化增强行为频率，正强化负强化惩罚消退）；班杜拉社会学习理论（观察学习，替代强化，自我效能感）。"},
+    {t:"第七章·认知主义学习理论",d:"布鲁纳认知-发现学习（发现学习，认知结构，学科基本结构）；奥苏贝尔有意义接受学习（有意义学习的条件，先行组织者，成就动机三分法）；信息加工学习理论（短时记忆长时记忆编码提取）。"},
+    {t:"第七章·建构主义与人本主义",d:"建构主义（皮亚杰、维果茨基）强调知识是主动建构的，学生是信息加工主体，教师是帮助者促进者，提倡情境性学习合作学习；人本主义（马斯洛、罗杰斯）强调以学生为中心，有意义学习，非指导性教学。"},
+    {t:"第八章·学习动机理论",d:"成就动机理论（阿特金森，追求成功与避免失败）；归因理论（韦纳，能力内部稳定不可控、努力内部不稳定可控、任务难度外部稳定、运气外部不稳定可控）；自我效能感理论（班杜拉，个体对自己能否成功的信念，受成败经验等影响）。"},
+    {t:"第八章·学习迁移",d:"迁移是一种学习对另一种学习的影响。正迁移与负迁移（促进或干扰）；顺向迁移与逆向迁移；水平迁移与垂直迁移；一般迁移与具体迁移。迁移理论：形式训练说、相同要素说（桑代克）、经验类化说（贾德）、关系转换说。"},
+    {t:"第八章·学习策略",d:"认知策略：复述策略、精加工策略（记忆术）、组织策略（概念图）；元认知策略：计划、监控、调节；资源管理策略：时间管理、环境管理、努力管理、学业求助。教学中应教学生学会学习。"},
+    {t:"第九章·教师专业发展",d:"福勒和布朗教师关注阶段理论：关注生存阶段（新手关注自己能否胜任）、关注情境阶段（关注教学情境和课程）、关注学生阶段（关注学生个别差异和需要）。教师成长途径：观摩分析、微格教学、专门训练、反思经验。"},
+    {t:"第九章·教师期望效应",d:"皮格马利翁效应（罗森塔尔效应）：教师对学生的期望会影响学生的表现，积极期望通过教师的言行态度传递给学生，促使学生向期望方向发展。教师应持有积极的期望，避免标签化。"},
+    {t:"第十章·心理健康与辅导",d:"心理健康是一种良好的持续的心理状态与过程，表现为个人具有生命的活力、积极的内心体验、良好的社会适应。学校心理辅导以正常学生为主要对象，以发展辅导为主要内容，途径有开设课程、团体辅导、个别咨询等。"}
+  ];
+
+  /* 每日按教材顺序推进：第n天显示第 5n~5n+4 条 */
+  function seqPick(arr,n,day){
+    var out=[],m=arr.length,start=day*n;
+    for(var i=0;i<n;i++){out.push(arr[(start+i)%m]);}
+    return out;
+  }
+  function dailyPick(arr,n,offset){
+    var out=[],m=arr.length;
+    for(var i=0;i<n;i++){out.push(arr[(offset+i)%m]);}
+    return out;
+  }
+
+  /* ---- 教师编制打卡状态 ---- */
+  var examState=LSget('exam_state',{progress:0,checked:false,completedDate:''});
+  function saveExamState(){LSset('exam_state',examState);}
+  (function checkExamAdvance(){
+    var tk=todayKey();
+    if(examState.completedDate && examState.completedDate<tk){
+      examState.progress++;
+      examState.checked=false;
+      examState.completedDate='';
+      saveExamState();
+    }
+  })();
+
+  function renderExam(){
+    var di=dayIndex();
+    var ns=dailyPick(NEWS,3,di);
+    var es=seqPick(EDU,5,examState.progress);
+    var ps=seqPick(PSY,5,examState.progress);
+    var nh='';
+    ns.forEach(function(n){nh+='<div class="know-item"><h4><span class="ki-pin"></span>教育时政</h4><p>'+n+'</p></div>';});
+    $('#newsList').innerHTML=nh;
+    var eh='';
+    es.forEach(function(e,i){eh+='<div class="know-item"><h4><span class="ki-pin"></span>'+e.t+'</h4><p>'+e.d+'</p></div>';});
+    $('#eduList').innerHTML=eh;
+    var ph='';
+    ps.forEach(function(p,i){ph+='<div class="know-item"><h4><span class="ki-pin"></span>'+p.t+'</h4><p>'+p.d+'</p></div>';});
+    $('#psyList').innerHTML=ph;
+    // 打卡状态
+    $('#examChip').classList.toggle('done',!!examState.checked);
+    $('#examChipMeta').textContent=examState.checked?'今日已完成，明日解锁下一组':'完成今日知识点学习后点击';
+  }
+  $('#examChip').addEventListener('click',function(){
+    var tk=todayKey();
+    examState.checked=!examState.checked;
+    if(examState.checked){
+      examState.completedDate=tk;
+      toast('今日编制学习打卡完成！明日解锁下一组 🎉');
+    }else{
+      examState.completedDate='';
+    }
+    saveExamState();
+    renderExam();
+  });
+  renderExam();
+
+  /* ---- 简答题背诵 ---- */
+  var ESSAY=[
+    {q:"简述教育的本质属性。",a:"教育是有目的地培养人的社会活动，是教育者根据一定社会需要和人的发展需要，通过教育活动对受教育者施加影响，使其成为社会所需要的人。教育具有三大本质属性：目的性（有意识地培养人）、社会性（受社会制约并服务社会）、历史性（不同历史时期有不同特征）。",m:"口诀：有目的、有社会、有历史——教育三性要牢记。"},
+    {q:"简述20世纪以后教育的新特点。",a:"①教育的终身化：贯穿人的一生；②教育的全民化：面向所有人；③教育的民主化：教育机会均等；④教育的多元化：办学体制、培养模式多样化；⑤教育技术的现代化：信息技术广泛应用；⑥教育的国际化：跨国交流与合作。",m:"口诀：全民多现国终——全民民主多元现代国际终身。"},
+    {q:"简述《学记》中的教学原则。",a:"①教学相长原则：教与学相互促进；②启发诱导原则：道而弗牵、强而弗抑、开而弗达；③藏息相辅原则：正课与课外相结合；④长善救失原则：发扬优点弥补缺点；⑤豫时孙摩原则：预防、及时、循序、观摩；⑥循序渐进原则：学不躐等。",m:"口诀：相启藏长豫孙——教学相长、启发、藏息、长善、豫时孙摩、循序渐进。"},
+    {q:"简述赫尔巴特的教育思想。",a:"赫尔巴特是传统教育代表，主张：①教育性教学原则：教学永远具有教育性；②传统教育三中心：教师中心、教材中心、课堂中心；③将教学过程分为明了、联想、系统、方法四阶段；④以伦理学和心理学为教育学的理论基础；⑤代表作《普通教育学》标志教育学成为科学。",m:"口诀：一原则、三中心、四阶段、两基础——教师教材课堂中心，明了联想系统方法。"},
+    {q:"简述杜威的教育思想。",a:"杜威是现代教育代表，主张：①教育即生活，教育即生长，教育即经验的改造；②学校即社会；③从做中学；④现代教育三中心：儿童中心、经验中心、活动中心；⑤以问题解决教学法（五步教学法：困难、问题、假设、推断、验证）为教学方法。代表作《民主主义与教育》。",m:"口诀：三即三从三中心——即生活即生长即经验，从做中学，儿童经验活动中心。"},
+    {q:"简述教育与生产力的关系。",a:"生产力对教育的制约：①决定教育的发展规模和速度；②决定人才培养的规格；③决定教育的内容和手段；④决定教育结构。教育对生产力的促进作用（经济功能）：①教育再生产劳动力；②教育再生产科学知识；③教育推进科技创新。",m:"口诀：生产力四决定（规模规格内容手段），教育三促经济（劳力知识创新）。"},
+    {q:"简述教育对政治经济制度的影响。",a:"①教育为政治经济制度培养所需人才；②教育通过传播思想意识促进政治民主化；③教育可以促进政治经济制度的变革；④教育通过选拔和分层功能维系社会结构。但教育不能决定政治经济制度，教育具有相对独立性。",m:"口诀：育人才、传意识、促民主、选分层——教育服务政治四大功能。"},
+    {q:"简述学校教育在人的发展中起主导作用的原因。",a:"①学校教育具有明确的目的性和方向性，规定人的发展方向；②学校教育具有较强的组织性和系统性，给人全面深远的影响；③学校教育由受过专业训练的教师实施，效果更好；④学校教育能有效控制和利用环境因素，排除不良影响。但学校教育不能超越遗传和环境的限制，也不能代替个体主观能动性。",m:"口诀：目的组织教师环境——四原因主导发展（需遗传前提、主观动力）。"},
+    {q:"简述我国教育目的的基本特征。",a:"①要求德智体美劳全面发展，不能偏废；②教育与生产劳动相结合，是培养全面发展人才的根本途径；③坚持社会主义方向，培养社会主义建设者和接班人。理论基础是马克思主义关于人的全面发展学说。",m:"口诀：全面、结合、方向——德智体美劳+生产劳动+社会主义。"},
+    {q:"简述我国近现代学制的发展历程。",a:"①1902年壬寅学制：首个颁布但未实施的现代学制；②1904年癸卯学制：首个正式实施的现代学制，仿日；③1912年壬子癸丑学制：废除读经，男女同校；④1922年壬戌学制（新学制）：六三三制，仿美，沿用至今。",m:"口诀：壬寅颁布未实施，癸卯首施仿日本，壬子癸丑废读经，壬戌六三仿美国。"},
+    {q:"简述课程内容的三个层次。",a:"①课程计划：国家教育主管部门制定的有关教学和教育工作的指导性文件，规定学科设置、顺序、课时等；②课程标准：每门学科以纲要形式编写的有关教学内容的指导性文件，是教材编写的依据；③教材：依据课程标准编写的教学用书，主体是教科书，是学生获取知识的主要载体。",m:"口诀：计划定框架、标准定纲要、教材是载体——三层从宏观到微观。"},
+    {q:"简述新课程改革的具体目标。",a:"①课程结构改革：小学综合、初中分科与综合结合、高中分科为主，增设综合实践活动课；②课程内容改革：贴近学生生活和社会实际；③课程实施改革：倡导自主、合作、探究学习方式；④课程评价改革：发展性评价，破除唯分数论；⑤课程管理改革：实行国家、地方、学校三级课程管理。",m:"口诀：结构内容实施评价管理——五改（综合实践、生活实际、自主探究、发展评价、三级管理）。"},
+    {q:"简述教学过程的基本规律。",a:"①间接经验与直接经验相结合：以间接经验为主，以直接经验为基础；②掌握知识与发展智力相统一：教学的发展性规律；③传授知识与思想品德教育相统一：教学的教育性规律（赫尔巴特提出）；④教师主导作用与学生主体地位相统一。",m:"口诀：间直、智识、德知、主主——四条规律两两统一。"},
+    {q:"简述八大教学原则。",a:"①启发性原则：苏格拉底产婆术；②直观性原则：荀子闻见知行；③巩固性原则：孔子温故知新；④循序渐进原则：《学记》学不躐等；⑤因材施教原则：孔子求也退故进之；⑥理论联系实际原则：学以致用；⑦量力性原则：墨子可接受性；⑧科学性与教育性相统一原则。",m:"口诀：启直巩循因理量科——启发直观巩固循序因材理论量力科学。"},
+    {q:"简述德育过程的基本规律。",a:"①学生的知、情、意、行（道德认识、道德情感、道德意志、道德行为）诸因素统一发展；②学生在活动和交往中形成思想品德；③学生思想品德形成是长期、反复、逐步提高的过程；④德育过程是促进学生思想内部矛盾转化的过程。",m:"口诀：知情意行统一，活动交往形成，长期反复提高，内部矛盾转化。"},
+    {q:"简述德育原则。",a:"①方向性原则；②疏导原则（循循善诱）；③因材施教原则；④知行统一原则；⑤尊重信任与严格要求相结合原则；⑥正面教育与纪律约束相结合原则；⑦长善救失原则；⑧教育影响一致性与连贯性原则；⑨集体教育与个别教育相结合原则（平行教育）。",m:"口诀：方疏因知尊正长一集——方向疏导因材知行尊重正面长善一致集体。"},
+    {q:"简述班主任工作的主要内容。",a:"①了解和研究学生（前提）；②组建和培养班集体（中心工作）：确立目标、组建核心、建立秩序、组织活动；③做好个别教育：优等生中等生后进生分类指导；④协调校内外教育力量：任课教师、家长、社会；⑤做好班主任工作计划和总结；⑥处理突发事件。",m:"口诀：了解前提、班集体中心、个别教育、协调力量、计划总结、突发事件——六项工作。"},
+    {q:"简述常用的德育方法。",a:"①说服教育法：讲道理使学生接受；②榜样示范法：用他人高尚品德影响学生；③实际锻炼法：组织实践活动养成品德；④情感陶冶法：创设情境感染学生；⑤品德修养指导法：引导学生自我教育；⑥品德评价法：通过表扬批评奖励惩罚进行评价。",m:"口诀：说榜实情修评——说服榜样实际情感修养评价。"},
+    {q:"简述心理的实质。",a:"①心理是脑的机能，脑是心理的器官。心理活动是脑的高级机能；②心理是客观现实的能动反映，客观现实是心理的源泉和内容；③心理反映具有主观能动性，不同人对同一事物可能有不同反映。神经系统的基本活动方式是反射，反射弧是实现反射的结构基础。",m:"口诀：脑是器官心是机能，客观现实是源泉，主观能动有差异。"},
+    {q:"简述心理学的主要流派。",a:"①构造主义（冯特、铁钦纳）：研究意识结构，用内省法；②机能主义（詹姆士、杜威）：研究意识功能；③行为主义（华生）：研究行为，反对研究意识；④精神分析（弗洛伊德）：研究潜意识；⑤人本主义（马斯洛、罗杰斯）：强调自我实现；⑥认知心理学（奈瑟）：研究信息加工过程。",m:"口诀：构机行精人认——构造机能行为精神人本认知（六流派依次演进）。"},
+    {q:"简述知觉的基本特性。",a:"①选择性：从背景中选出知觉对象；②整体性：把部分知觉为整体；③理解性：用已有经验理解知觉对象；④恒常性：条件变化时知觉映像保持相对稳定。",m:"口诀：选整理恒——知觉四性选择整体理解恒常。"},
+    {q:"简述注意的品质。",a:"①注意的广度：同一时间内能清楚把握的对象数量；②注意的稳定性：保持在一定对象上的时间，反面是注意的分散；③注意的分配：同时进行多种活动；④注意的转移：主动从一个对象转到另一个对象。",m:"口诀：广稳分转——注意四品广度稳定性分配转移。"},
+    {q:"简述艾宾浩斯遗忘曲线及复习策略。",a:"遗忘曲线表明遗忘进程不均衡：先快后慢、呈负加速。遗忘在学习后立即开始，20分钟内遗忘42%，1天后遗忘66%，之后逐渐趋于平缓。复习策略：①及时复习；②分散复习优于集中复习；③尝试回忆与反复阅读相结合；④过度学习达150%效果最佳。",m:"口诀：先快后慢负加速，及时分散忆读合，过度学习一百五。"},
+    {q:"简述问题解决的影响因素。",a:"①已有的知识经验：知识丰富有助问题解决；②定势与功能固着：定势可能促进也可能阻碍，功能固着是消极定势；③原型启发：从类似事物中获得灵感；④情绪与动机状态：适度动机最有利（耶克斯-多德森定律）；⑤问题的呈现方式；⑥个性特征。",m:"口诀：经验定势原型情绪——知识定势原型情动六因素。"},
+    {q:"简述马斯洛需要层次理论。",a:"马斯洛将人的需要由低到高分为七个层次：①生理需要；②安全需要；③归属与爱的需要；④尊重需要；⑤求知需要；⑥审美需要；⑦自我实现需要。前四层为缺失性需要，后三层为成长性需要。只有低层次需要基本满足后，高层次需要才会出现。",m:"口诀：生安归尊求审自——生理安全归属尊重求知审美自我实现。"},
+    {q:"简述皮亚杰认知发展阶段理论。",a:"①感知运动阶段(0-2岁)：获得客体永久性；②前运算阶段(2-7岁)：自我中心、泛灵论、思维不可逆；③具体运算阶段(7-11岁)：获得守恒、去自我中心、思维可逆；④形式运算阶段(11岁+)：抽象逻辑思维、假设演绎推理。",m:"口诀：感前具形——感知运动客体永久，前运自我不可逆，具体运算有守恒，形式运算能抽象。"},
+    {q:"简述维果茨基最近发展区理论。",a:"最近发展区是指儿童现有发展水平（独立解决问题）与潜在发展水平（在成人指导或同伴帮助下解决问题）之间的差距。维果茨基提出教学应当走在发展的前面，教师应提供脚手架帮助学生跨越最近发展区，最终达到独立解决问题的水平。",m:"口诀：现有与潜在之差距，教学走在发展前，脚手架帮跨越。"},
+    {q:"简述埃里克森人格发展八阶段理论。",a:"①信任对怀疑(0-1.5岁)；②自主对羞怯(1.5-3岁)；③主动对内疚(3-6岁)；④勤奋对自卑(6-12岁)；⑤同一性对混乱(12-18岁)；⑥亲密对孤独(18-25岁)；⑦繁殖对停滞(25-65岁)；⑧完善对绝望(65岁+)。每个阶段都有核心冲突，解决得好则形成积极品质。青少年期核心是建立自我同一性。",m:"口诀：信自主勤同亲繁完——信任自主主动勤奋同一性亲密繁殖完善。"},
+    {q:"简述行为主义学习理论。",a:"①巴甫洛夫经典条件反射：中性刺激与无条件刺激配对形成条件反射，有获得与消退、泛化与分化；②斯金纳操作条件反射：强化增加行为频率（正强化给愉快刺激、负强化撤销厌恶刺激），惩罚减少行为频率；③班杜拉社会学习理论：观察学习（注意、保持、再现、动机），替代强化，自我效能感。",m:"口诀：巴经典斯操作班社会——巴甫洛夫配对，斯金纳强化，班杜拉观察。"},
+    {q:"简述韦纳归因理论。",a:"韦纳将成败归因分为三个维度（控制点、稳定性、可控性）和四个因素：①能力（内部、稳定、不可控）；②努力（内部、不稳定、可控）；③任务难度（外部、稳定、不可控）；④运气（外部、不稳定、不可控）。教师应引导学生归因于努力（唯一可控因素），提高学习动机。",m:"口诀：能努任运——能力内稳不可控，努力内不稳可控，任务外稳不可控，运气外不稳不可控。"},
+    {q:"简述学习迁移的分类。",a:"①按效果分：正迁移（促进）与负迁移（干扰）；②按方向分：顺向迁移（先学影响后学）与逆向迁移（后学影响先学）；③按层次分：水平迁移（同一层次）与垂直迁移（不同层次）；④按内容分：一般迁移（原理方法）与具体迁移（特定技能）。迁移理论：形式训练说、相同要素说（桑代克）、经验类化说（贾德）、关系转换说。",m:"口诀：正负顺逆水平垂直一般具体——迁移八类两两对，四大理论依次排。"},
+    {q:"简述学习策略的分类。",a:"①认知策略：复述策略（重复）、精加工策略（记忆术、联想）、组织策略（概念图、提纲）；②元认知策略：计划策略、监控策略、调节策略；③资源管理策略：时间管理、环境管理、努力管理、学业求助。教学中应教学生学会学习，掌握并灵活运用学习策略。",m:"口诀：认元资——认知复精组，元认计监调，资源时环求。"},
+    {q:"简述教师专业发展的阶段。",a:"福勒和布朗提出教师关注三阶段：①关注生存阶段（新手教师关注自己能否胜任、学生是否喜欢自己）；②关注情境阶段（关注教学情境、课程内容、班级管理）；③关注学生阶段（关注学生个别差异和需要，因材施教）。教师成长途径：观摩分析、微格教学、专门训练、反思经验。",m:"口诀：生境学——关注生存、关注情境、关注学生（从自我到情境到学生）。"},
+    {q:"简述皮格马利翁效应（罗森塔尔效应）及其教育启示。",a:"皮格马利翁效应是指教师对学生的期望会影响学生的表现。罗森塔尔实验表明，教师对学生的积极期望通过言行态度传递给学生，促使学生向期望方向发展。教育启示：①教师应对所有学生持有积极期望；②避免标签化和歧视；③用发展的眼光看待学生；④通过积极的反馈和鼓励激发学生潜能。",m:"口诀：期望传递成现实——积极期望促发展，避免标签重鼓励。"}
+  ];
+
+  var essayState=LSget('essay_state',{progress:0,checked:false,completedDate:''});
+  function saveEssayState(){LSset('essay_state',essayState);}
+  (function checkEssayAdvance(){
+    var tk=todayKey();
+    if(essayState.completedDate && essayState.completedDate<tk){
+      essayState.progress++;
+      essayState.checked=false;
+      essayState.completedDate='';
+      saveEssayState();
+    }
+  })();
+
+  function renderEssay(){
+    var idx=essayState.progress*2;
+    var items=[];
+    for(var i=0;i<2;i++){
+      items.push(ESSAY[(idx+i)%ESSAY.length]);
+    }
+    var eh='';
+    items.forEach(function(e,i){
+      var catTag=(idx+i)<18?'教育学':'心理学';
+      var mnHtml=e.m?'<div class="essay-mn">'+e.m+'</div>':'';
+      eh+='<div class="essay-card">'+
+        '<div class="essay-head"><div class="essay-num">'+(i+1)+'</div><span class="essay-tag">'+catTag+'</span></div>'+
+        '<div class="essay-q">'+e.q+'</div>'+
+        '<div class="essay-ans-toggle" onclick="this.classList.toggle(\'open\');this.nextElementSibling.classList.toggle(\'show\');">查看答案 <span class="arrow">\u25bc</span></div>'+
+        '<div class="essay-ans">'+e.a+'</div>'+
+        mnHtml+
+        '</div>';
+    });
+    $('#essayList').innerHTML=eh;
+    $('#essayChip').classList.toggle('done',!!essayState.checked);
+    $('#essayChipMeta').textContent=essayState.checked?'今日已完成，明日解锁下一组':'完成2题背诵后点击';
+  }
+  $('#essayChip').addEventListener('click',function(){
+    var tk=todayKey();
+    essayState.checked=!essayState.checked;
+    if(essayState.checked){
+      essayState.completedDate=tk;
+      toast('今日简答题背诵打卡完成！明日解锁下一组 🎉');
+    }else{
+      essayState.completedDate='';
+    }
+    saveEssayState();
+    renderEssay();
+  });
+  renderEssay();
+
+  /* ================================================================
+     个人提升 — 美妆穿搭 / 养生 (每日轮换)
+  ================================================================== */
+  var BEAUTY=[
+    {t:"日常通勤自然妆容",d:"底妆选择与肤色相近的轻薄粉底液，用美妆蛋轻拍均匀；眉毛用眉粉自然填充；眼妆选大地色系；唇妆选豆沙色，整体干净利落。",kw:"通勤自然妆容教程"},
+    {t:"职场穿搭色彩搭配",d:"遵循三色原则，全身颜色不超过三种。黑白灰为基础色，加一个亮色（如酒红、雾霾蓝）作点缀，提升整体质感与专业度。",kw:"职场穿搭色彩搭配技巧"},
+    {t:"显高显瘦穿搭技巧",d:"高腰线是关键，选择高腰裤/裙拉长腿部比例；同色系穿搭视觉延伸；V领修饰脸型与颈线；避免全身宽松叠穿。",kw:"显高显瘦穿搭小个子"},
+    {t:"防晒与护肤基础",d:"防晒是抗老第一步，选择SPF30+PA+++以上产品，每2-3小时补涂。基础护肤遵循清洁-保湿-防晒三步，晚间增加精华修复。",kw:"日常防晒护肤步骤"},
+    {t:"面试得体穿搭指南",d:"选择剪裁合体的西装套装或衬衫+半裙，颜色以黑、藏蓝、灰为佳；配饰简约（手表、小耳钉）；鞋子选3-5cm方跟，舒适又显气质。",kw:"面试穿搭得体教师"},
+    {t:"快速出门五分钟妆",d:"气垫BB快速上底-眉笔描形-睫毛膏提神-口红提气色，四步搞定通勤妆，重点突出精气神。",kw:"五分钟快速出门妆"},
+    {t:"换季衣橱整理法则",d:"按“保留-修补-捐赠-丢弃”四类整理；保留百搭基础款，淘汰一年未穿的衣物；按色系挂放，方便日常搭配。",kw:"换季衣橱整理收纳"},
+    {t:"显白配色小技巧",d:"暖黄皮适合正红、姜黄、墨绿；冷白皮适合玫红、宝蓝、紫色；万能显白色：黑白、藏蓝、酒红。避免荧光色与肤色接近的土黄。",kw:"显白配色技巧黄皮"},
+    {t:"秋冬气质大衣穿搭",d:"选择H型或A型大衣修饰身形，内搭高领针织+直筒裤，配短靴拉长比例。驼色、燕麦色、藏蓝是百搭气质色。",kw:"秋冬大衣穿搭气质"},
+    {t:"日常编发教程",d:"鱼骨辫、低马尾编发、半扎发都是通勤友好发型。用发圈和发夹固定，30秒出门也能精致。",kw:"日常简单编发教程"},
+    {t:"精致眼妆画法",d:"用浅棕打底大面积晕染，深棕加深眼尾和睫毛根部，珠光提亮眼皮中央和卧蚕，自然放大双眼。",kw:"日常精致眼妆画法"},
+    {t:"腮红打法与脸型",d:"圆脸斜扫太阳穴至苹果肌显瘦；长脸横扫苹果肌缩短脸型；方脸圆扫柔和棱角。选蜜桃色、珊瑚色最日常。",kw:"腮红打法修饰脸型"}
+  ];
+  var HEALTH=[
+    {t:"喝水时间表",d:"晨起一杯温水唤醒身体，上午每1小时小口补充，午后2-3点补水提神，睡前1小时少量饮水。每日饮水1500-1700ml，不渴也喝。",kw:"科学喝水时间表养生"},
+    {t:"久坐教师护腰操",d:"每坐45分钟起身活动5分钟：双手叉腰后仰伸展、左右转腰各10次、踮脚提踵20次，缓解腰部与下肢疲劳。",kw:"久坐护腰操教师保健"},
+    {t:"护嗓饮食建议",d:"多喝温蜂蜜水润喉，避免过冷过热饮品；多吃梨、银耳、百合等润肺食物；少食辛辣油炸；课间含润喉片保护声带。",kw:"教师护嗓饮食润喉"},
+    {t:"改善睡眠质量",d:"睡前1小时远离手机蓝光，泡脚15分钟促进循环；卧室温度18-22℃；固定作息时间；避免午睡超过30分钟。",kw:"改善睡眠质量入睡技巧"},
+    {t:"办公室微运动",d:"颈部环绕、耸肩放松、扩胸运动、坐姿抬腿，每小时做一组，每组10次，缓解肩颈僵硬，促进血液循环。",kw:"办公室微运动肩颈放松"},
+    {t:"养生茶饮推荐",d:"春季菊花枸杞茶清肝明目；夏季金银花薄荷茶清热解暑；秋季银耳红枣茶润肺养颜；冬季生姜红枣茶温阳驱寒。",kw:"四季养生茶饮配方"},
+    {t:"穴位按摩缓解疲劳",d:"按揉合谷穴（虎口）缓解头痛；按揉太阳穴缓解眼疲劳；按揉足三里（膝下）调理脾胃；每穴按压1-2分钟，力度适中。",kw:"穴位按摩缓解疲劳养生"},
+    {t:"情绪调节小方法",d:"深呼吸4-7-8法（吸气4秒-屏息7秒-呼气8秒）快速平复情绪；写感恩日记转移注意；适度运动释放内啡肽，改善心情。",kw:"情绪调节深呼吸减压"},
+    {t:"晨起养生习惯",d:"醒来后先在床上伸展3分钟再起身；晨起一杯温水促进肠胃蠕动；简单拉伸唤醒肌肉；5分钟冥想开启元气满满的一天。",kw:"晨起养生习惯早起"},
+    {t:"秋冬滋补汤品",d:"银耳莲子羹润肺养颜；山药排骨汤健脾益胃；当归羊肉汤温补气血；每周煲汤2-3次，应季滋补增强免疫力。",kw:"秋冬滋补养生汤品"},
+    {t:"教师职业病预防",d:"预防静脉曲张：课间踮脚抬腿；预防颈椎病：米字操每天3组；预防声带结节：科学发声腹式呼吸；定期体检早发现早治疗。",kw:"教师职业病预防保健"},
+    {t:"泡脚养生配方",d:"温水泡脚15-20分钟，可加生姜片驱寒、艾草活血、花椒除湿、红花通络。水温40℃左右，泡至微微出汗即可，饭后半小时不宜。",kw:"泡脚养生配方中药"}
+  ];
+
+  function renderGrowth(){
+    var di=dayIndex();
+    var bs=dailyPick(BEAUTY,3,di);
+    var hs=dailyPick(HEALTH,3,di);
+    var bh='';
+    bs.forEach(function(b){
+      var dy='https://www.douyin.com/search/'+encodeURIComponent(b.kw);
+      bh+='<div class="know-item"><h4><span class="ki-pin"></span>'+b.t+'</h4><p>'+b.d+'</p><div class="ki-links"><a class="ki-link douyin" href="'+dy+'" target="_blank" rel="noopener">🎵 抖音视频</a></div></div>';
+    });
+    $('#beautyList').innerHTML=bh;
+    var hh='';
+    hs.forEach(function(h){
+      var dy='https://www.douyin.com/search/'+encodeURIComponent(h.kw);
+      hh+='<div class="know-item"><h4><span class="ki-pin"></span>'+h.t+'</h4><p>'+h.d+'</p><div class="ki-links"><a class="ki-link douyin" href="'+dy+'" target="_blank" rel="noopener">🎵 抖音视频</a></div></div>';
+    });
+    $('#healthList').innerHTML=hh;
+  }
+  renderGrowth();
+
+  /* ================================================================
+     数据备份：导出 / 导入
+  ==================================================================*/
+  var exportBtn=$('#exportBtn'),importBtn=$('#importBtn'),importInput=$('#importInput');
+  exportBtn.addEventListener('click',function(){
+    var data={};
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf('xzj_ws_')===0){data[k]=localStorage.getItem(k);}
+    }
+    data.__backup_time=new Date().toISOString();
+    data.__backup_app='lingchuxi-workstation';
+    var json=JSON.stringify(data,null,2);
+    var blob=new Blob([json],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    var d=new Date();
+    a.href=url;
+    a.download='lingchuxi-backup-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('备份已导出！请保存好文件');
+  });
+  importBtn.addEventListener('click',function(){importInput.click();});
+  importInput.addEventListener('change',function(e){
+    var file=e.target.files[0];
+    if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(ev){
+      try{
+        var data=JSON.parse(ev.target.result);
+        if(data.__backup_app!=='lingchuxi-workstation'){toast('文件格式不正确');return;}
+        var count=0;
+        for(var key in data){if(key.indexOf('xzj_ws_')===0){localStorage.setItem(key,data[key]);count++;}}
+        toast('恢复 '+count+' 项数据，正在刷新…');
+        setTimeout(function(){location.reload();},1500);
+      }catch(err){toast('文件解析失败，请检查');}
+    };
+    reader.readAsText(file);
+    importInput.value='';
+  });
+
+})();
+</script>
+<script>
+/* ===== PWA: Service Worker + Install to Home Screen ===== */
+(function(){
+  // Register Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('sw.js').then(function(reg) {
+        console.log('[PWA] Service Worker registered, scope:', reg.scope);
+      }).catch(function(err) {
+        console.log('[PWA] SW registration failed:', err);
+      });
+    });
+  }
+
+  var installBar = document.getElementById('installBar');
+  var installBtn = document.getElementById('installBtn');
+  var installClose = document.getElementById('installClose');
+  var ibSub = document.getElementById('ibSub');
+  var iosGuide = document.getElementById('iosGuide');
+  var iosOk = document.getElementById('iosOk');
+  var deferredPrompt = null;
+  var dismissed = localStorage.getItem('lingchuxi_install_dismissed');
+
+  // Check if already running as installed app (standalone)
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches
+    || window.navigator.standalone === true;
+
+  if (isStandalone) {
+    // Already an app — no install bar needed
+    return;
+  }
+
+  // Android Chrome: capture install prompt
+  window.addEventListener('beforeinstallprompt', function(e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    ibSub.textContent = '点击安装，像 App 一样全屏使用';
+    installBar.style.display = 'flex';
+    document.body.classList.add('has-install-bar');
+  });
+
+  // Install button click (Android)
+  installBtn.addEventListener('click', function() {
+    if (deferredPrompt) {
+      installBtn.textContent = '安装中…';
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(choice) {
+        if (choice.outcome === 'accepted') {
+          installBar.style.display = 'none';
+          document.body.classList.remove('has-install-bar');
+          console.log('[PWA] User accepted install');
+        } else {
+          installBtn.textContent = '安装';
+          console.log('[PWA] User dismissed install');
+        }
+        deferredPrompt = null;
+      });
+    } else {
+      // Fallback: detect iOS
+      showIosGuide();
+    }
+  });
+
+  // Close button
+  installClose.addEventListener('click', function() {
+    installBar.style.display = 'none';
+    document.body.classList.remove('has-install-bar');
+    localStorage.setItem('lingchuxi_install_dismissed', '1');
+  });
+
+  // iOS guide
+  function showIosGuide() {
+    iosGuide.style.display = 'flex';
+  }
+  iosOk.addEventListener('click', function() {
+    iosGuide.style.display = 'none';
+  });
+  iosGuide.addEventListener('click', function(e) {
+    if (e.target === iosGuide) iosGuide.style.display = 'none';
+  });
+
+  // On iOS (no beforeinstallprompt support), show install bar after a delay
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (isIOS && !dismissed) {
+    setTimeout(function() {
+      ibSub.textContent = '点"安装"查看添加到主屏幕的方法';
+      installBar.style.display = 'flex';
+      document.body.classList.add('has-install-bar');
+    }, 2500);
+  }
+
+  // appinstalled event
+  window.addEventListener('appinstalled', function() {
+    installBar.style.display = 'none';
+    document.body.classList.remove('has-install-bar');
+    console.log('[PWA] App installed successfully');
+  });
+})();
+</script>
+</body>
+</html>
